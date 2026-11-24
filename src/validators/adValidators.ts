@@ -114,7 +114,12 @@ export const approveSchema = z.object({
   review_note: optional(z.string().trim().max(1000, 'La nota no puede superar 1000 caracteres')),
 });
 
-/** Standard Luhn checksum; catches typos, it does not prove the card exists. */
+/**
+ * Standard Luhn checksum; catches typos, it does not prove the card exists.
+ * Walking from the rightmost digit, every second digit is doubled (subtracting 9 when the
+ * result has two digits); the number is valid when the total is a multiple of 10.
+ * Example: 4242 4242 4242 4242 is valid, 4242 4242 4242 4241 is not.
+ */
 export function luhnValid(digits: string): boolean {
   if (!/^\d+$/.test(digits)) return false;
   let sum = 0;
@@ -123,7 +128,7 @@ export function luhnValid(digits: string): boolean {
     let n = Number(digits[i]);
     if (double) {
       n *= 2;
-      if (n > 9) n -= 9;
+      if (n > 9) n -= 9; // same as adding the two digits of the product
     }
     sum += n;
     double = !double;
