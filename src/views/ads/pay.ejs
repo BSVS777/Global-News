@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title }) %>
+<h1 class="h3 mb-3">Pagar anuncio</h1>
+<div class="alert alert-warning" role="note">
+  <strong>Pago simulado — no se realiza ningún cobro real</strong>. Usa cualquier tarjeta con número válido (por ejemplo 4242 4242 4242 4242); 4000 0000 0000 0002 simula una tarjeta rechazada.
+</div>
+<% if (error) { %>
+  <div class="alert alert-danger" role="alert"><%= error %></div>
+<% } %>
+<div class="row g-4">
+  <div class="col-md-5 order-md-2">
+    <div class="card"><div class="card-body">
+      <h2 class="h6"><%= ad.title %></h2>
+      <p class="mb-1">Paquete <%= ad.packageName %> (<%= ad.packageDurationDays %> días)</p>
+      <p class="h4 mb-0"><%= ad.priceLabel %></p>
+    </div></div>
+  </div>
+  <div class="col-md-7 order-md-1">
+    <form method="post" action="/ads/<%= ad.id %>/pay" novalidate autocomplete="off">
+      <div class="mb-3">
+        <label for="card_holder" class="form-label">Titular de la tarjeta</label>
+        <input type="text" class="form-control<%= errors.card_holder ? ' is-invalid' : '' %>" id="card_holder" name="card_holder" value="<%= values.card_holder || '' %>" maxlength="100" autocomplete="cc-name" required>
+        <% if (errors.card_holder) { %><div class="invalid-feedback"><%= errors.card_holder %></div><% } %>
+      </div>
+      <div class="mb-3">
+        <label for="card_number" class="form-label">Número de tarjeta</label>
+        <input type="text" inputmode="numeric" class="form-control<%= errors.card_number ? ' is-invalid' : '' %>" id="card_number" name="card_number" value="" maxlength="23" autocomplete="cc-number" placeholder="4242 4242 4242 4242" required>
+        <% if (errors.card_number) { %><div class="invalid-feedback"><%= errors.card_number %></div><% } %>
+      </div>
+      <div class="row g-3">
+        <div class="col-6">
+          <label for="expiry" class="form-label">Vencimiento (MM/AA)</label>
+          <input type="text" class="form-control<%= errors.expiry ? ' is-invalid' : '' %>" id="expiry" name="expiry" value="<%= values.expiry || '' %>" maxlength="5" autocomplete="cc-exp" placeholder="MM/AA" required>
+          <% if (errors.expiry) { %><div class="invalid-feedback"><%= errors.expiry %></div><% } %>
+        </div>
+        <div class="col-6">
+          <label for="cvc" class="form-label">CVC</label>
+          <input type="password" inputmode="numeric" class="form-control<%= errors.cvc ? ' is-invalid' : '' %>" id="cvc" name="cvc" value="" maxlength="4" autocomplete="cc-csc" required>
+          <% if (errors.cvc) { %><div class="invalid-feedback"><%= errors.cvc %></div><% } %>
+        </div>
+      </div>
+      <div class="mt-4">
+        <button type="submit" class="btn btn-success">Pagar <%= ad.priceLabel %></button>
+        <a class="btn btn-link" href="/ads/<%= ad.id %>">Pagar más tarde</a>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

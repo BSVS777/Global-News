@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title }) %>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <h1 class="h3 mb-0"><%= ad.title %></h1>
+  <div><%- include('../partials/ad-badges', { ad }) %></div>
+</div>
+<% if (ad.status === 'rejected' && ad.reviewNote) { %>
+  <div class="alert alert-danger" role="alert"><strong>Motivo del rechazo:</strong> <%= ad.reviewNote %></div>
+<% } %>
+<% if (ad.status === 'pending' && ad.paymentStatus === 'paid') { %>
+  <div class="alert alert-info" role="status">Tu anuncio está pendiente de revisión por un administrador.</div>
+<% } %>
+<% if (ad.status === 'approved' && ad.endsLabel) { %>
+  <div class="alert alert-success" role="status">Tu anuncio está aprobado y se muestra al público hasta el <%= ad.endsLabel %>.</div>
+<% } %>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <% if (ad.imageUrl) { %><img src="<%= ad.imageUrl %>" alt="" class="img-fluid rounded mb-3" style="max-height: 320px;"><% } %>
+    <p class="text-muted mb-1"><%= ad.typeLabel %></p>
+    <p style="white-space: pre-line;"><%= ad.body %></p>
+    <% if (ad.productPriceLabel) { %><p><strong>Precio:</strong> <%= ad.productPriceLabel %></p><% } %>
+    <% if (ad.contactEmail) { %><p class="mb-1"><strong>Correo:</strong> <%= ad.contactEmail %></p><% } %>
+    <% if (ad.contactPhone) { %><p class="mb-1"><strong>Teléfono:</strong> <%= ad.contactPhone %></p><% } %>
+    <% if (ad.isHttpLink) { %><p><strong>Sitio web:</strong> <a href="<%= ad.linkUrl %>" rel="noopener noreferrer nofollow" target="_blank"><%= ad.linkUrl %></a></p><% } %>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Paquete</h2>
+      <p class="mb-1"><%= ad.packageName %> - <%= ad.priceLabel %></p>
+      <p class="text-muted small"><%= ad.packageDurationDays %> días de publicación</p>
+      <% if (ad.paymentStatus === 'paid') { %>
+        <p class="small mb-1">Pago simulado de USD <%= ad.amountUsd === null ? '' : ad.amountUsd.toFixed(2) %> con tarjeta terminada en <%= ad.cardLast4 %>.</p>
+      <% } %>
+      <% if (ad.canPay) { %><a class="btn btn-success w-100 mb-2" href="/ads/<%= ad.id %>/pay">Pagar ahora</a><% } %>
+      <% if (ad.canEdit) { %><a class="btn btn-outline-primary w-100 mb-2" href="/ads/<%= ad.id %>/edit"><%= ad.status === 'rejected' ? 'Corregir y reenviar' : 'Editar' %></a><% } %>
+      <a class="btn btn-link w-100" href="/ads/mine">Volver a mis anuncios</a>
+    </div></div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

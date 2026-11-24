@@ -9,6 +9,7 @@ import { flashMiddleware } from './middlewares/flash';
 import { notFound } from './middlewares/notFound';
 import { registerRoutes } from './routes';
 import { createAuthService } from './services/authService';
+import type { PaymentGateway } from './services/paymentGateway';
 import { UPLOADS_URL_PREFIX } from './services/uploadService';
 import type { AuthConfig } from './types/auth';
 
@@ -19,6 +20,8 @@ export interface AppOptions {
   mountRoutes?: (app: Express) => void;
   /** Folder for uploaded cover images, served at /uploads. Tests pass a temporary folder. */
   uploadsDir?: string;
+  /** Payment processor for ads; defaults to the mock gateway. Tests inject one to force outcomes. */
+  paymentGateway?: PaymentGateway;
 }
 
 // Resolved from this file so views and static assets are found from both src/ and dist/.
@@ -53,7 +56,7 @@ export function createApp(pool: Pool, options: AppOptions = {}): Express {
   app.use(authenticate(authService, config.nodeEnv));
   app.use(flashMiddleware);
 
-  registerRoutes(app, { pool, authService, config, uploadsDir });
+  registerRoutes(app, { pool, authService, config, uploadsDir, paymentGateway: options.paymentGateway });
   options.mountRoutes?.(app);
 
   app.use(notFound);

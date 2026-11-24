@@ -1,0 +1,32 @@
+<%- include('../partials/header', { title }) %>
+<h1 class="h3 mb-2">Anúnciate en GlobalNews</h1>
+<p class="text-muted">Elige un paquete, envía tu contenido y paga en línea. Un administrador revisará tu anuncio antes de publicarlo.</p>
+<% const isAdvertiser = locals.user && user.role === 'advertiser'; %>
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+  <% packages.forEach(function (p) { %>
+    <div class="col">
+      <div class="card h-100 shadow-sm" data-ad-package>
+        <div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title"><%= p.name %></h2>
+          <p class="display-6 mb-1"><%= p.priceLabel %></p>
+          <p class="text-muted"><%= p.durationLabel %> de publicación</p>
+          <p class="card-text"><%= p.description %></p>
+          <div class="mt-auto">
+            <% if (isAdvertiser) { %>
+              <a class="btn btn-primary" href="/ads/new?package=<%= p.id %>">Elegir este paquete</a>
+            <% } else if (locals.user) { %>
+              <p class="small text-muted mb-0">Necesitas una cuenta de anunciante para contratar este paquete.</p>
+            <% } else { %>
+              <a class="btn btn-primary" href="/login">Inicia sesión para anunciarte</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% if (!locals.user) { %>
+  <p class="small">¿Aún no tienes cuenta? <a href="/register">Regístrate como anunciante</a>.</p>
+<% } %>
+<p class="small text-muted">Los pagos son simulados: no se realiza ningún cobro real.</p>
+<%- include('../partials/footer') %>
