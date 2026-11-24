@@ -5,7 +5,10 @@
   <div class="alert alert-danger" role="alert"><%= error %></div>
 <% } %>
 <% if (ad && ad.status === 'rejected') { %>
-  <div class="alert alert-warning" role="status">Este anuncio fue rechazado<% if (ad.reviewNote) { %>: <%= ad.reviewNote %><% } %>. Al guardar los cambios volverá a revisión.</div>
+  <div class="alert alert-warning" role="status">
+    <strong>Este anuncio fue rechazado.</strong><% if (ad.reviewNote) { %> Motivo: <em><%= ad.reviewNote %></em><% } %>
+    <br>Al guardar los cambios volverá a revisión.
+  </div>
 <% } %>
 <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
 <form method="post" action="<%= action %>" enctype="multipart/form-data" novalidate>
