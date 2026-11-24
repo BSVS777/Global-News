@@ -5,6 +5,7 @@ import { createAdminDashboardController } from '../controllers/adminDashboardCon
 import { createAdminNewsController } from '../controllers/adminNewsController';
 import { createPublicNewsController } from '../controllers/publicNewsController';
 import { createAdController } from '../controllers/adController';
+import { createAdminAdController } from '../controllers/adminAdController';
 import { createCategoryService } from '../services/categoryService';
 import { createAdService } from '../services/adService';
 import { createNewsService } from '../services/newsService';
@@ -35,6 +36,7 @@ export function registerRoutes(app: Express, deps: RouteDeps): void {
       dashboard: createAdminDashboardController(deps.pool),
       news: createAdminNewsController({ newsService, categoryService, uploads }),
       categories: createAdminCategoryController(categoryService),
+      ads: createAdminAdController(adService),
       uploads,
     }),
   );

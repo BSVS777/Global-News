@@ -19,6 +19,12 @@ const PAYMENT_COPY: Record<PaymentStatus, { label: string; badge: string }> = {
   paid: { label: 'Pagado', badge: 'text-bg-info' },
 };
 
+export const AD_STATUS_LABELS: Record<AdStatus, string> = {
+  pending: STATUS_COPY.pending.label,
+  approved: STATUS_COPY.approved.label,
+  rejected: STATUS_COPY.rejected.label,
+};
+
 const EXCERPT_LENGTH = 140;
 
 export const formatUsd = (amount: number): string => `USD ${amount.toFixed(2)}`;

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import type { createAdminAdController } from '../controllers/adminAdController';
 import type { createAdminCategoryController } from '../controllers/adminCategoryController';
 import type { createAdminDashboardController } from '../controllers/adminDashboardController';
 import type { createAdminNewsController } from '../controllers/adminNewsController';
@@ -11,11 +12,12 @@ export interface AdminControllers {
   dashboard: ReturnType<typeof createAdminDashboardController>;
   news: ReturnType<typeof createAdminNewsController>;
   categories: ReturnType<typeof createAdminCategoryController>;
+  ads: ReturnType<typeof createAdminAdController>;
   uploads: UploadService;
 }
 
 /** Mounted at /admin. The role check runs first, so nothing (not even an upload) is parsed for other users. */
-export function createAdminRouter({ dashboard, news, categories, uploads }: AdminControllers): Router {
+export function createAdminRouter({ dashboard, news, categories, ads, uploads }: AdminControllers): Router {
   const router = Router();
   const withId = validate(idParamsSchema, 'params');
 
@@ -36,6 +38,11 @@ export function createAdminRouter({ dashboard, news, categories, uploads }: Admi
   router.get('/categories/:id/edit', withId, categories.showEdit);
   router.post('/categories/:id/edit', withId, categories.update);
   router.post('/categories/:id/delete', withId, categories.remove);
+
+  router.get('/ads', ads.list);
+  router.get('/ads/:id', withId, ads.show);
+  router.post('/ads/:id/approve', withId, ads.approve);
+  router.post('/ads/:id/reject', withId, ads.reject);
 
   return router;
 }

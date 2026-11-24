@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title }) %>
+<h1 class="h3 mb-3">Panel de administración</h1>
+<%- include('_nav', { section: 'ads' }) %>
+
+<div class="d-flex flex-wrap gap-2 mb-3" aria-label="Filtrar por estado">
+  <% filters.forEach(function (filter) { %>
+    <a class="btn btn-sm <%= filter.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= filter.href %>"<%- filter.active ? ' aria-current="true"' : '' %>><%= filter.label %></a>
+  <% }) %>
+</div>
+
+<% if (ads.length === 0) { %>
+  <div class="alert alert-info" role="status">No hay anuncios para mostrar.</div>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr><th scope="col">Anuncio</th><th scope="col">Anunciante</th><th scope="col">Tipo</th><th scope="col">Paquete</th><th scope="col">Estado</th><th scope="col">Enviado</th><th scope="col" class="text-end">Acciones</th></tr>
+      </thead>
+      <tbody>
+        <% ads.forEach(function (ad) { %>
+          <tr data-ad-row>
+            <td><a href="/admin/ads/<%= ad.id %>"><%= ad.title %></a></td>
+            <td><%= ad.advertiserName %></td>
+            <td><%= ad.typeLabel %></td>
+            <td><%= ad.packageName %></td>
+            <td><%- include('../partials/ad-badges', { ad }) %></td>
+            <td><%= ad.dateLabel %></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/admin/ads/<%= ad.id %>">Revisar</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted small"><%= ads.length %> <%= ads.length === 1 ? 'anuncio' : 'anuncios' %></p>
+<% } %>
+<%- include('../partials/footer') %>

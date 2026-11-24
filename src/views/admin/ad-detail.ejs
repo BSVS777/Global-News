@@ -1,0 +1,53 @@
+<%- include('../partials/header', { title }) %>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <h1 class="h3 mb-0"><%= ad.title %></h1>
+  <div><%- include('../partials/ad-badges', { ad }) %></div>
+</div>
+<%- include('_nav', { section: 'ads' }) %>
+<% if (error) { %>
+  <div class="alert alert-danger" role="alert"><%= error %></div>
+<% } %>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <% if (ad.imageUrl) { %><img src="<%= ad.imageUrl %>" alt="" class="img-fluid rounded mb-3" style="max-height: 320px;"><% } %>
+    <p class="text-muted mb-1"><%= ad.typeLabel %></p>
+    <p style="white-space: pre-line;"><%= ad.body %></p>
+    <% if (ad.productPriceLabel) { %><p><strong>Precio:</strong> <%= ad.productPriceLabel %></p><% } %>
+    <% if (ad.contactEmail) { %><p class="mb-1"><strong>Correo:</strong> <%= ad.contactEmail %></p><% } %>
+    <% if (ad.contactPhone) { %><p class="mb-1"><strong>Teléfono:</strong> <%= ad.contactPhone %></p><% } %>
+    <% if (ad.isHttpLink) { %><p><strong>Sitio web:</strong> <a href="<%= ad.linkUrl %>" rel="noopener noreferrer nofollow" target="_blank"><%= ad.linkUrl %></a></p><% } %>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h6">Detalles</h2>
+      <p class="mb-1"><strong>Anunciante:</strong> <%= ad.advertiserName %></p>
+      <p class="mb-1"><strong>Paquete:</strong> <%= ad.packageName %> - <%= ad.priceLabel %> (<%= ad.packageDurationDays %> días)</p>
+      <p class="mb-1"><strong>Enviado:</strong> <%= ad.dateLabel %></p>
+      <% if (ad.paymentStatus === 'paid') { %>
+        <p class="mb-1"><strong>Pago simulado:</strong> USD <%= ad.amountUsd === null ? '' : ad.amountUsd.toFixed(2) %>, tarjeta terminada en <%= ad.cardLast4 %></p>
+      <% } %>
+      <% if (ad.endsLabel) { %><p class="mb-1"><strong>Visible hasta:</strong> <%= ad.endsLabel %></p><% } %>
+      <% if (ad.reviewNote) { %><p class="mb-0"><strong>Nota de revisión:</strong> <%= ad.reviewNote %></p><% } %>
+    </div></div>
+
+    <% if (ad.status === 'pending') { %>
+      <div class="card"><div class="card-body">
+        <h2 class="h6">Revisión</h2>
+        <% if (ad.paymentStatus === 'paid') { %>
+          <form method="post" action="/admin/ads/<%= ad.id %>/approve" class="mb-3">
+            <button type="submit" class="btn btn-success w-100">Aprobar y publicar</button>
+          </form>
+        <% } else { %>
+          <p class="text-muted small">Pago pendiente: no se puede aprobar hasta que el anunciante pague.</p>
+        <% } %>
+        <form method="post" action="/admin/ads/<%= ad.id %>/reject">
+          <label for="review_note" class="form-label">Motivo del rechazo</label>
+          <textarea class="form-control mb-2" id="review_note" name="review_note" rows="3" maxlength="1000" required></textarea>
+          <button type="submit" class="btn btn-outline-danger w-100">Rechazar</button>
+        </form>
+      </div></div>
+    <% } %>
+    <a class="btn btn-link mt-2" href="/admin/ads">Volver a anuncios</a>
+  </div>
+</div>
+<%- include('../partials/footer') %>
