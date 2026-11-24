@@ -1,0 +1,50 @@
+# GlobalNews - PostgreSQL 16 (+ optional application container).
+#
+#   docker compose up -d db        only the database, for `npm run dev` on the host
+#   docker compose up --build      database + application (needs JWT_SECRET in .env)
+#
+# Variables are read from the shell or from a `.env` file next to this file. Compose checks the
+# whole file, so JWT_SECRET must be defined (cp .env.example .env) even to start only `db`.
+# Not meant for production as-is: change the database password and use HTTPS.
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-globalnews}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-globalnews}
+      POSTGRES_DB: ${POSTGRES_DB:-globalnews}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # The host name is the compose service name `db`.
+      DATABASE_URL: postgres://${POSTGRES_USER:-globalnews}:${POSTGRES_PASSWORD:-globalnews}@db:5432/${POSTGRES_DB:-globalnews}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (at least 32 characters) in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/src/public/uploads
+
+volumes:
+  pgdata:
+  uploads:

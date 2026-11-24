@@ -235,15 +235,17 @@ El archivo `docker-compose.yml` define:
 - `app`: la aplicación construida con el `Dockerfile` multi-etapa (`npm run build`); al iniciar ejecuta `node dist/db/cli.js seed` (crea el esquema y los datos iniciales, repetible) y luego `node dist/server.js`. Las imágenes subidas se guardan en el volumen `uploads`.
 
 ```bash
+cp .env.example .env     # Compose exige JWT_SECRET definido, incluso para levantar solo `db`
+
 # Solo la base de datos, para trabajar con npm run dev
 docker compose up -d db
 npm run db:init && npm run db:seed && npm run dev
 
-# Base de datos + aplicación (requiere JWT_SECRET en .env)
+# Base de datos + aplicación (http://localhost:3000)
 docker compose up --build
 ```
 
-> Estos archivos se escribieron sin acceso a un daemon de Docker: se validó la sintaxis del YAML pero **no se ejecutó `docker compose`** en el entorno de desarrollo del proyecto. Si algo falla al levantarlo, el flujo "PostgreSQL local + `npm run dev`" descrito arriba no depende de Docker.
+> Estos archivos se escribieron sin un daemon de Docker disponible: solo se verificó que `docker compose config` interpreta el YAML y las variables, pero **no se construyó la imagen ni se levantaron los contenedores** (`docker compose up` no se ejecutó) en el entorno de desarrollo del proyecto. Si algo falla al levantarlo, el flujo "PostgreSQL local + `npm run dev`" descrito arriba no depende de Docker.
 
 Con `NODE_ENV=production` (valor del servicio `app`) la cookie de sesión es `Secure`: usa `http://localhost:3000` (los navegadores modernos la aceptan en `localhost`) o publica la aplicación detrás de HTTPS.
 
