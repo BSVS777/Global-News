@@ -148,6 +148,14 @@ a { text-underline-offset: 0.18em; }
 .gn-nav-search .btn { border-radius: 0 999px 999px 0; }
 .gn-nav-user { color: var(--gn-muted); font-size: 0.875rem; }
 
+/* Desktop: a narrower search box keeps the longest menu (advertiser) on a single row. */
+@media (min-width: 992px) {
+  .gn-nav-search .form-control { min-width: 0; width: 8.5rem; }
+}
+@media (min-width: 1400px) {
+  .gn-nav-search .form-control { width: 11rem; }
+}
+
 @media (max-width: 991.98px) {
   .gn-navbar .navbar-collapse { padding: 0.5rem 0 1rem; }
   .gn-navbar .nav-link { border-bottom: 0; border-left: 3px solid transparent; padding-left: 0.5rem; }

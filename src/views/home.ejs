@@ -5,7 +5,7 @@
   <p class="mb-3">Lo que importa, explicado con claridad. Busca por título, contenido o palabra clave.</p>
   <form class="d-flex gap-2" method="get" action="/" role="search">
     <% if (selectedCategoryId) { %><input type="hidden" name="category" value="<%= selectedCategoryId %>"><% } %>
-    <input type="search" class="form-control form-control-lg" name="q" value="<%= q %>" maxlength="100" placeholder="Título, contenido o palabra clave" aria-label="Buscar noticias">
+    <input type="search" class="form-control form-control-lg" name="q" value="<%= q %>" maxlength="100" placeholder="Buscar noticias" aria-label="Buscar noticias">
     <button type="submit" class="btn btn-accent btn-lg px-4">Buscar</button>
   </form>
 </section>
