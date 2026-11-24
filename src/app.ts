@@ -5,6 +5,7 @@ import express, { type Express } from 'express';
 import type { Pool } from 'pg';
 import { authenticate } from './middlewares/auth';
 import { errorHandler } from './middlewares/errorHandler';
+import { flashMiddleware } from './middlewares/flash';
 import { notFound } from './middlewares/notFound';
 import { registerRoutes } from './routes';
 import { createAuthService } from './services/authService';
@@ -50,6 +51,7 @@ export function createApp(pool: Pool, options: AppOptions = {}): Express {
   app.use(express.static(path.join(SRC_DIR, 'public')));
   // After static assets so file requests do not trigger a user lookup.
   app.use(authenticate(authService, config.nodeEnv));
+  app.use(flashMiddleware);
 
   registerRoutes(app, { pool, authService, config, uploadsDir });
   options.mountRoutes?.(app);

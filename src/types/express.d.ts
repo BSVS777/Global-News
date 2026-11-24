@@ -1,3 +1,4 @@
+import type { FlashMessage } from '../middlewares/flash';
 import type { AuthUser } from './auth';
 
 declare global {
@@ -11,6 +12,8 @@ declare global {
     interface Locals {
       /** Available to every EJS view; null for anonymous visitors. */
       user?: AuthUser | null;
+      /** One-time message set by the previous request; shown by the flash partial. */
+      flash?: FlashMessage | null;
     }
   }
 }

@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title }) %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Panel de administración</h1>
+  <a class="btn btn-primary" href="/admin/news/new">Nueva noticia</a>
+</div>
+<%- include('_nav', { section: 'news' }) %>
+
+<form class="d-flex gap-2 mb-3" method="get" action="/admin/news" role="search">
+  <input type="search" class="form-control" name="q" value="<%= q %>" maxlength="100" placeholder="Buscar noticias" aria-label="Buscar noticias">
+  <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+</form>
+
+<% if (items.length === 0) { %>
+  <div class="alert alert-info" role="status">No hay noticias para mostrar.</div>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr><th scope="col">Título</th><th scope="col">Categoría</th><th scope="col">Plan</th><th scope="col">Fecha</th><th scope="col" class="text-end">Acciones</th></tr>
+      </thead>
+      <tbody>
+        <% items.forEach(function (item) { %>
+          <tr>
+            <td><a href="/news/<%= item.id %>"><%= item.title %></a></td>
+            <td><%= item.categoryName %></td>
+            <td><%= item.isPremium ? 'Premium' : 'Gratis' %></td>
+            <td><%= item.dateLabel %></td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="/admin/news/<%= item.id %>/edit">Editar</a>
+              <form class="d-inline" method="post" action="/admin/news/<%= item.id %>/delete" onsubmit="return confirm('¿Eliminar esta noticia? Esta acción no se puede deshacer.');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted small"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
+  <%- include('../partials/pagination', { pageLinks }) %>
+<% } %>
+<%- include('../partials/footer') %>

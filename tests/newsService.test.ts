@@ -212,3 +212,10 @@ describe('list', () => {
     expect(await service.list({ q: 'zzzzzz', page: 1, pageSize: 9 })).toMatchObject({ items: [], total: 0, totalPages: 0 });
   });
 });
+
+describe('seed data', () => {
+  it('ships sample news with coordinates so the map can be demonstrated', async () => {
+    const res = await pool.query('SELECT COUNT(*) AS c FROM news WHERE latitude IS NOT NULL AND longitude IS NOT NULL');
+    expect(Number((res.rows[0] as { c: number }).c)).toBeGreaterThanOrEqual(2);
+  });
+});

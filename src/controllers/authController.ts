@@ -7,6 +7,7 @@ import type { AuthService } from '../services/authService';
 import { getPlans } from '../services/planService';
 import type { AuthConfig, RoleName } from '../types/auth';
 import { fieldErrors, loginSchema, registerSchema } from '../validators/authValidators';
+import { type FormValues, pickValues } from './formHelpers';
 import { ROLE_LABELS, toPlanView } from './viewModels';
 
 // Where each role lands after signing in; the destination pages arrive in later tasks.
@@ -22,23 +23,10 @@ export interface AuthControllerDeps {
   config: AuthConfig;
 }
 
-type FormValues = Record<string, string>;
-
 interface RegisterForm {
   values?: FormValues;
   errors?: Record<string, string>;
   error?: string | null;
-}
-
-/** Only the listed text fields are echoed back, so passwords are never re-rendered. */
-function pickValues(body: unknown, keys: string[]): FormValues {
-  const source = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>;
-  const values: FormValues = {};
-  for (const key of keys) {
-    const value = source[key];
-    if (typeof value === 'string') values[key] = value;
-  }
-  return values;
 }
 
 export function createAuthController({ pool, authService, config }: AuthControllerDeps) {

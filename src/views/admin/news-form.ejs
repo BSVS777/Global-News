@@ -1,0 +1,87 @@
+<%- include('../partials/header', { title }) %>
+<h1 class="h3 mb-3"><%= title %></h1>
+<%- include('_nav', { section: 'news' }) %>
+<% if (error) { %>
+  <div class="alert alert-danger" role="alert"><%= error %></div>
+<% } %>
+<%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
+<form method="post" action="<%= action %>" enctype="multipart/form-data" novalidate>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="mb-3">
+        <label for="title" class="form-label">Título</label>
+        <input type="text" class="form-control<%= errors.title ? ' is-invalid' : '' %>" id="title" name="title" value="<%= values.title || '' %>" maxlength="160" required>
+        <% if (errors.title) { %><div class="invalid-feedback"><%= errors.title %></div><% } %>
+      </div>
+      <div class="mb-3">
+        <label for="content" class="form-label">Contenido</label>
+        <textarea class="form-control<%= errors.content ? ' is-invalid' : '' %>" id="content" name="content" rows="10" required><%= values.content || '' %></textarea>
+        <% if (errors.content) { %><div class="invalid-feedback"><%= errors.content %></div><% } %>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="category_id" class="form-label">Categoría</label>
+          <select class="form-select<%= errors.category_id ? ' is-invalid' : '' %>" id="category_id" name="category_id" required>
+            <option value="">Selecciona una categoría</option>
+            <% categories.forEach(function (c) { %>
+              <option value="<%= c.id %>"<%- String(c.id) === values.category_id ? ' selected' : '' %>><%= c.name %></option>
+            <% }) %>
+          </select>
+          <% if (errors.category_id) { %><div class="invalid-feedback"><%= errors.category_id %></div><% } %>
+        </div>
+        <div class="col-md-6">
+          <label for="keywords" class="form-label">Palabras clave</label>
+          <input type="text" class="form-control<%= errors.keywords ? ' is-invalid' : '' %>" id="keywords" name="keywords" value="<%= values.keywords || '' %>" placeholder="economía, clima, elecciones">
+          <div class="form-text">Separadas por comas (máximo 10, hasta 30 caracteres cada una).</div>
+          <% if (errors.keywords) { %><div class="invalid-feedback d-block"><%= errors.keywords %></div><% } %>
+        </div>
+      </div>
+      <div class="form-check form-switch my-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="is_premium" name="is_premium"<%- values.is_premium === 'on' ? ' checked' : '' %>>
+        <label class="form-check-label" for="is_premium">Noticia premium (solo planes Estándar y Premium)</label>
+      </div>
+      <div class="mb-3">
+        <label for="cover" class="form-label">Imagen de portada</label>
+        <% if (news && news.imageUrl) { %>
+          <div class="mb-2"><img src="<%= news.imageUrl %>" alt="Portada actual" class="img-thumbnail" style="max-height: 120px;"></div>
+        <% } %>
+        <input type="file" class="form-control" id="cover" name="cover" accept="image/jpeg,image/png,image/webp">
+        <div class="form-text">JPG, PNG o WEBP, hasta 2 MB.<% if (news && news.imageUrl) { %> Si subes otra, reemplaza a la actual.<% } %></div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <fieldset>
+        <legend class="h6">Ubicación (opcional)</legend>
+        <p class="form-text mt-0">Haz clic en el mapa para fijar el punto o escribe las coordenadas.</p>
+        <div id="news-map" class="rounded border mb-2" style="height: 280px;" data-editable="true" data-lat="<%= values.latitude || '' %>" data-lng="<%= values.longitude || '' %>"></div>
+        <p id="news-map-fallback" class="text-muted small" hidden>No se pudo cargar el mapa. Escribe las coordenadas manualmente.</p>
+        <div class="row g-2">
+          <div class="col-6">
+            <label for="latitude" class="form-label">Latitud</label>
+            <input type="text" inputmode="decimal" class="form-control<%= errors.latitude ? ' is-invalid' : '' %>" id="latitude" name="latitude" value="<%= values.latitude || '' %>" placeholder="-90 a 90">
+            <% if (errors.latitude) { %><div class="invalid-feedback"><%= errors.latitude %></div><% } %>
+          </div>
+          <div class="col-6">
+            <label for="longitude" class="form-label">Longitud</label>
+            <input type="text" inputmode="decimal" class="form-control<%= errors.longitude ? ' is-invalid' : '' %>" id="longitude" name="longitude" value="<%= values.longitude || '' %>" placeholder="-180 a 180">
+            <% if (errors.longitude) { %><div class="invalid-feedback"><%= errors.longitude %></div><% } %>
+          </div>
+        </div>
+        <div class="mt-2">
+          <label for="location_name" class="form-label">Nombre del lugar</label>
+          <input type="text" class="form-control<%= errors.location_name ? ' is-invalid' : '' %>" id="location_name" name="location_name" value="<%= values.location_name || '' %>" maxlength="150" placeholder="Ciudad, país">
+          <% if (errors.location_name) { %><div class="invalid-feedback"><%= errors.location_name %></div><% } %>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="clear-location">Quitar ubicación</button>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-link" href="/admin/news">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/leaflet') %>
+<%- include('../partials/footer') %>

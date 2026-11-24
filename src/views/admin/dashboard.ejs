@@ -1,0 +1,28 @@
+<%- include('../partials/header', { title }) %>
+<h1 class="h3 mb-3">Panel de administración</h1>
+<%- include('_nav', { section: 'dashboard' }) %>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <p class="text-muted mb-1">Noticias</p>
+      <p class="display-6 mb-3" data-count-news><%= counts.news %></p>
+      <a class="btn btn-primary btn-sm" href="/admin/news">Gestionar noticias</a>
+      <a class="btn btn-outline-primary btn-sm" href="/admin/news/new">Nueva noticia</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <p class="text-muted mb-1">Categorías</p>
+      <p class="display-6 mb-3" data-count-categories><%= counts.categories %></p>
+      <a class="btn btn-primary btn-sm" href="/admin/categories">Gestionar categorías</a>
+      <a class="btn btn-outline-primary btn-sm" href="/admin/categories/new">Nueva categoría</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <p class="text-muted mb-1">Usuarios registrados</p>
+      <p class="display-6 mb-0" data-count-users><%= counts.users %></p>
+    </div></div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
