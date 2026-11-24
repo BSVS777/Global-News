@@ -1,0 +1,17 @@
+<%- include('partials/header', { title }) %>
+<h1 class="h3 mb-4">Planes de suscripción</h1>
+<div class="row g-3">
+  <% plans.forEach(function (p) { %>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5 card-title"><%= p.label %></h2>
+          <p class="fs-4 mb-2"><%= p.priceLabel %></p>
+          <p class="card-text"><%= p.summary %></p>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<p class="mt-4"><a class="btn btn-primary" href="/register">Crear cuenta</a></p>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header', { title }) %>
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h1 class="h3 mb-3">Iniciar sesión</h1>
+    <% if (error) { %>
+      <div class="alert alert-danger" role="alert"><%= error %></div>
+    <% } %>
+    <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
+    <form method="post" action="/login" novalidate>
+      <div class="mb-3">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control" id="email" name="email" value="<%= values.email || '' %>" autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Ingresar</button>
+      <a class="btn btn-link" href="/register">Crear cuenta</a>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

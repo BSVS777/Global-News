@@ -1,0 +1,51 @@
+<%- include('partials/header', { title }) %>
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">Crear cuenta</h1>
+    <% if (error) { %>
+      <div class="alert alert-danger" role="alert"><%= error %></div>
+    <% } %>
+    <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
+    <form method="post" action="/register" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Nombre</label>
+        <input type="text" class="form-control<%= errors.name ? ' is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" required>
+        <% if (errors.name) { %><div class="invalid-feedback"><%= errors.name %></div><% } %>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control<%= errors.email ? ' is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>" required>
+        <% if (errors.email) { %><div class="invalid-feedback"><%= errors.email %></div><% } %>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control<%= errors.password ? ' is-invalid' : '' %>" id="password" name="password" autocomplete="new-password" required>
+        <div class="form-text">Mínimo 8 caracteres, con al menos una letra y un número.</div>
+        <% if (errors.password) { %><div class="invalid-feedback d-block"><%= errors.password %></div><% } %>
+      </div>
+      <fieldset class="mb-3">
+        <legend class="form-label fs-6">Tipo de cuenta</legend>
+        <% roles.forEach(function (r, i) { %>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="role" id="role-<%= r.value %>" value="<%= r.value %>" <%= (values.role || 'client') === r.value ? 'checked' : '' %>>
+            <label class="form-check-label" for="role-<%= r.value %>"><%= r.label %></label>
+          </div>
+        <% }) %>
+        <% if (errors.role) { %><div class="text-danger small"><%= errors.role %></div><% } %>
+      </fieldset>
+      <fieldset class="mb-3">
+        <legend class="form-label fs-6">Plan</legend>
+        <% plans.forEach(function (p) { %>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="plan_id" id="plan-<%= p.id %>" value="<%= p.id %>" <%= (values.plan_id ? String(p.id) === values.plan_id : p.name === 'free') ? 'checked' : '' %>>
+            <label class="form-check-label" for="plan-<%= p.id %>"><strong><%= p.label %></strong> - <%= p.priceLabel %>. <%= p.summary %></label>
+          </div>
+        <% }) %>
+        <% if (errors.plan_id) { %><div class="text-danger small"><%= errors.plan_id %></div><% } %>
+      </fieldset>
+      <button type="submit" class="btn btn-primary">Registrarme</button>
+      <a class="btn btn-link" href="/login">Ya tengo cuenta</a>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>
