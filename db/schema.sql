@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS categories (
   id   SERIAL PRIMARY KEY,
   name VARCHAR(60) NOT NULL UNIQUE,
-  slug VARCHAR(80) NOT NULL UNIQUE
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  description VARCHAR(255)
 );
 
 -- Deleting a category or author with news is blocked (RESTRICT) so content is
