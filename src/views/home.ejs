@@ -1,0 +1,30 @@
+<%- include('partials/header', { title }) %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+  <h1 class="h3 mb-0">Últimas noticias</h1>
+  <form class="d-flex gap-2" method="get" action="/" role="search">
+    <% if (selectedCategoryId) { %><input type="hidden" name="category" value="<%= selectedCategoryId %>"><% } %>
+    <input type="search" class="form-control" name="q" value="<%= q %>" maxlength="100" placeholder="Título, contenido o palabra clave" aria-label="Buscar noticias">
+    <button type="submit" class="btn btn-primary">Buscar</button>
+  </form>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4" aria-label="Categorías">
+  <% chips.forEach(function (chip) { %>
+    <a class="btn btn-sm <%= chip.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= chip.href %>"<%- chip.active ? ' aria-current="true"' : '' %>><%= chip.label %></a>
+  <% }) %>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="alert alert-info" role="status">
+    No se encontraron noticias con esos criterios. <a href="<%= clearHref %>" class="alert-link">Ver todas</a>
+  </div>
+<% } else { %>
+  <p class="text-muted small"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% items.forEach(function (item) { %>
+      <%- include('partials/news-card', { item }) %>
+    <% }) %>
+  </div>
+  <%- include('partials/pagination', { pageLinks }) %>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('partials/header', { title }) %>
+<article class="mx-auto" style="max-width: 820px;">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+      <li class="breadcrumb-item"><a href="/?category=<%= news.categoryId %>"><%= news.categoryName %></a></li>
+    </ol>
+  </nav>
+
+  <div class="mb-2">
+    <a class="badge text-bg-secondary text-decoration-none" href="/?category=<%= news.categoryId %>"><%= news.categoryName %></a>
+    <% if (news.isPremium) { %><span class="badge text-bg-warning"><span aria-hidden="true">&#128274;</span> Premium</span><% } %>
+  </div>
+  <h1 class="h2"><%= news.title %></h1>
+  <p class="text-muted">Por <%= news.authorName %> &middot; <time datetime="<%= news.createdAt.toISOString() %>"><%= dateLabel %></time></p>
+
+  <img src="<%= cover %>" class="img-fluid rounded mb-4 w-100" alt="" style="max-height: 420px; object-fit: cover;">
+
+  <div class="mb-4" style="white-space: pre-line;"><%= news.content %></div>
+
+  <% if (news.keywords.length) { %>
+    <p class="mb-4">
+      <% news.keywords.forEach(function (keyword) { %>
+        <a class="badge rounded-pill text-bg-light border text-decoration-none" href="/?q=<%= encodeURIComponent(keyword) %>"><%= keyword %></a>
+      <% }) %>
+    </p>
+  <% } %>
+
+  <% if (hasLocation) { %>
+    <section aria-label="Ubicación">
+      <h2 class="h5">Ubicación<% if (news.locationName) { %>: <%= news.locationName %><% } %></h2>
+      <div id="news-map" class="rounded border mb-2" style="height: 320px;" data-lat="<%= news.latitude %>" data-lng="<%= news.longitude %>"></div>
+      <p id="news-map-fallback" class="text-muted" hidden>
+        No se pudo cargar el mapa.
+        <% if (news.locationName) { %>Lugar: <%= news.locationName %>. <% } %>
+        Coordenadas: <%= news.latitude %>, <%= news.longitude %>.
+      </p>
+    </section>
+    <%- include('partials/leaflet') %>
+  <% } else if (news.locationName) { %>
+    <p class="text-muted">Lugar: <%= news.locationName %></p>
+  <% } %>
+</article>
+<%- include('partials/footer') %>

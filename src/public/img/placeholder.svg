@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Sin imagen">
+  <rect width="640" height="360" fill="#e9ecef"/>
+  <g fill="none" stroke="#adb5bd" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="240" y="110" width="160" height="120" rx="12"/>
+    <circle cx="285" cy="150" r="14"/>
+    <path d="M250 215l50-50 35 35 25-25 40 40"/>
+  </g>
+  <text x="320" y="285" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#6c757d">GlobalNews</text>
+</svg>
