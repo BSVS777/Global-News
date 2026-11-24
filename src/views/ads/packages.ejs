@@ -5,10 +5,10 @@
 <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
   <% packages.forEach(function (p) { %>
     <div class="col">
-      <div class="card h-100 shadow-sm" data-ad-package>
+      <div class="card h-100 shadow-sm gn-card-hover" data-ad-package>
         <div class="card-body d-flex flex-column">
           <h2 class="h5 card-title"><%= p.name %></h2>
-          <p class="display-6 mb-1"><%= p.priceLabel %></p>
+          <p class="gn-price mb-1"><%= p.priceLabel %></p>
           <p class="text-muted"><%= p.durationLabel %> de publicación</p>
           <p class="card-text"><%= p.description %></p>
           <div class="mt-auto">

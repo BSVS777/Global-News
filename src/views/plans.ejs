@@ -1,17 +1,24 @@
 <%- include('partials/header', { title }) %>
-<h1 class="h3 mb-4">Planes de suscripción</h1>
-<div class="row g-3">
+<div class="text-center mb-4">
+  <p class="gn-eyebrow">Suscripciones</p>
+  <h1 class="h2">Planes de suscripción</h1>
+  <p class="text-muted mb-0">Elige cuánto quieres leer. Cambia de plan cuando quieras.</p>
+</div>
+<div class="row g-4 justify-content-center">
   <% plans.forEach(function (p) { %>
-    <div class="col-md-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h5 card-title"><%= p.label %></h2>
-          <p class="fs-4 mb-2"><%= p.priceLabel %></p>
-          <p class="card-text"><%= p.summary %></p>
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm<%= p.name === 'premium' ? ' gn-plan-featured' : '' %>">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h2 class="h5 card-title mb-0"><%= p.label %></h2>
+            <% if (p.name === 'premium') { %><span class="gn-ribbon">Recomendado</span><% } %>
+          </div>
+          <p class="gn-price mb-2"><%= p.priceLabel %></p>
+          <p class="card-text text-muted"><%= p.summary %></p>
+          <a class="btn <%= p.name === 'premium' ? 'btn-accent' : 'btn-outline-primary' %> mt-auto" href="/register">Elegir <%= p.label %></a>
         </div>
       </div>
     </div>
   <% }) %>
 </div>
-<p class="mt-4"><a class="btn btn-primary" href="/register">Crear cuenta</a></p>
 <%- include('partials/footer') %>

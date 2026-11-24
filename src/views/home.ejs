@@ -1,26 +1,31 @@
 <%- include('partials/header', { title }) %>
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-  <h1 class="h3 mb-0">Últimas noticias</h1>
+<section class="gn-hero mb-4" aria-labelledby="home-title">
+  <p class="gn-eyebrow">Noticias del mundo</p>
+  <h1 id="home-title">Últimas noticias</h1>
+  <p class="mb-3">Lo que importa, explicado con claridad. Busca por título, contenido o palabra clave.</p>
   <form class="d-flex gap-2" method="get" action="/" role="search">
     <% if (selectedCategoryId) { %><input type="hidden" name="category" value="<%= selectedCategoryId %>"><% } %>
-    <input type="search" class="form-control" name="q" value="<%= q %>" maxlength="100" placeholder="Título, contenido o palabra clave" aria-label="Buscar noticias">
-    <button type="submit" class="btn btn-primary">Buscar</button>
+    <input type="search" class="form-control form-control-lg" name="q" value="<%= q %>" maxlength="100" placeholder="Título, contenido o palabra clave" aria-label="Buscar noticias">
+    <button type="submit" class="btn btn-accent btn-lg px-4">Buscar</button>
   </form>
-</div>
+</section>
 
-<div class="d-flex flex-wrap gap-2 mb-4" aria-label="Categorías">
+<div class="gn-chips mb-4" id="categorias" role="group" aria-label="Categorías">
   <% chips.forEach(function (chip) { %>
     <a class="btn btn-sm <%= chip.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= chip.href %>"<%- chip.active ? ' aria-current="true"' : '' %>><%= chip.label %></a>
   <% }) %>
 </div>
 
 <% if (items.length === 0) { %>
-  <div class="alert alert-info" role="status">
-    No se encontraron noticias con esos criterios. <a href="<%= clearHref %>" class="alert-link">Ver todas</a>
+  <div class="gn-empty" role="status">
+    <p class="gn-empty-icon mb-2" aria-hidden="true">&#128269;</p>
+    <h2 class="h5">Sin resultados</h2>
+    <p class="text-muted mb-3">No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.</p>
+    <a href="<%= clearHref %>" class="btn btn-primary">Ver todas</a>
   </div>
 <% } else { %>
   <p class="text-muted small"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
     <% items.forEach(function (item) { %>
       <%- include('partials/news-card', { item }) %>
     <% }) %>

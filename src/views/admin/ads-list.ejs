@@ -2,14 +2,14 @@
 <h1 class="h3 mb-3">Panel de administración</h1>
 <%- include('_nav', { section: 'ads' }) %>
 
-<div class="d-flex flex-wrap gap-2 mb-3" aria-label="Filtrar por estado">
+<div class="gn-chips mb-3" role="group" aria-label="Filtrar por estado">
   <% filters.forEach(function (filter) { %>
     <a class="btn btn-sm <%= filter.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= filter.href %>"<%- filter.active ? ' aria-current="true"' : '' %>><%= filter.label %></a>
   <% }) %>
 </div>
 
 <% if (ads.length === 0) { %>
-  <div class="alert alert-info" role="status">No hay anuncios para mostrar.</div>
+  <div class="gn-empty" role="status"><p class="gn-empty-icon mb-2" aria-hidden="true">&#128226;</p><h2 class="h5">Sin anuncios</h2><p class="text-muted mb-0">No hay anuncios para mostrar con este filtro.</p></div>
 <% } else { %>
   <div class="table-responsive">
     <table class="table table-hover align-middle">

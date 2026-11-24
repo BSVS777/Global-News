@@ -4,7 +4,7 @@
   <a class="btn btn-primary" href="/ads/packages">Nuevo anuncio</a>
 </div>
 <% if (ads.length === 0) { %>
-  <div class="alert alert-info" role="status">Aún no has enviado anuncios. <a class="alert-link" href="/ads/packages">Elige un paquete</a> para empezar.</div>
+  <div class="gn-empty" role="status"><p class="gn-empty-icon mb-2" aria-hidden="true">&#128226;</p><h2 class="h5">Aún no has enviado anuncios</h2><p class="text-muted mb-3">Elige un paquete para empezar.</p><a class="btn btn-primary" href="/ads/packages">Elegir paquete</a></div>
 <% } else { %>
   <div class="table-responsive">
     <table class="table table-hover align-middle">
