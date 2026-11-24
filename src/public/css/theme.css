@@ -148,6 +148,12 @@ a { text-underline-offset: 0.18em; }
 .gn-nav-search .btn { border-radius: 0 999px 999px 0; }
 .gn-nav-user { color: var(--gn-muted); font-size: 0.875rem; }
 
+/* Phones: the hero search box uses regular-size text so its placeholder is not clipped. */
+@media (max-width: 575.98px) {
+  .gn-hero .form-control-lg { font-size: 1rem; }
+  .gn-hero .btn-lg { font-size: 1rem; padding-left: 1rem; padding-right: 1rem; }
+}
+
 /* Desktop: a narrower search box keeps the longest menu (advertiser) on a single row. */
 @media (min-width: 992px) {
   .gn-nav-search .form-control { min-width: 0; width: 8.5rem; }
