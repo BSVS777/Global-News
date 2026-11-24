@@ -3,7 +3,7 @@ import { createAuthController, type AuthControllerDeps } from '../controllers/au
 import { createAuthRouter } from './auth.routes';
 import { healthRouter } from './health.routes';
 
-export type RouteDeps = AuthControllerDeps;
+export type RouteDeps = AuthControllerDeps & { uploadsDir: string };
 
 /** Central route registry; feature routers are mounted here as they are added. */
 export function registerRoutes(app: Express, deps: RouteDeps): void {

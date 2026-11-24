@@ -8,6 +8,7 @@ import { errorHandler } from './middlewares/errorHandler';
 import { notFound } from './middlewares/notFound';
 import { registerRoutes } from './routes';
 import { createAuthService } from './services/authService';
+import { UPLOADS_URL_PREFIX } from './services/uploadService';
 import type { AuthConfig } from './types/auth';
 
 export interface AppOptions {
@@ -15,10 +16,14 @@ export interface AppOptions {
   config?: AuthConfig;
   /** Extra routes mounted before the 404/error handlers (test seam). */
   mountRoutes?: (app: Express) => void;
+  /** Folder for uploaded cover images, served at /uploads. Tests pass a temporary folder. */
+  uploadsDir?: string;
 }
 
 // Resolved from this file so views and static assets are found from both src/ and dist/.
 const SRC_DIR = path.resolve(__dirname, '..', 'src');
+
+const DEFAULT_UPLOADS_DIR = path.join(SRC_DIR, 'public', 'uploads');
 
 /** Without explicit config (e.g. tests that ignore auth) fall back to a random per-process secret, never a hardcoded one. */
 function defaultAuthConfig(): AuthConfig {
@@ -30,6 +35,7 @@ export function createApp(pool: Pool, options: AppOptions = {}): Express {
   const app = express();
   const config = options.config ?? defaultAuthConfig();
   const authService = createAuthService(pool, config);
+  const uploadsDir = options.uploadsDir ?? DEFAULT_UPLOADS_DIR;
 
   app.disable('x-powered-by');
   app.set('view engine', 'ejs');
@@ -39,11 +45,13 @@ export function createApp(pool: Pool, options: AppOptions = {}): Express {
   app.use(express.json());
   app.use(express.urlencoded({ extended: false }));
   app.use(cookieParser());
+  // Before the general static handler so a custom uploads folder wins over src/public/uploads.
+  app.use(UPLOADS_URL_PREFIX.slice(0, -1), express.static(uploadsDir));
   app.use(express.static(path.join(SRC_DIR, 'public')));
   // After static assets so file requests do not trigger a user lookup.
   app.use(authenticate(authService, config.nodeEnv));
 
-  registerRoutes(app, { pool, authService, config });
+  registerRoutes(app, { pool, authService, config, uploadsDir });
   options.mountRoutes?.(app);
 
   app.use(notFound);
