@@ -76,6 +76,8 @@ CREATE TABLE IF NOT EXISTS ad_packages (
 );
 
 -- Only the last four card digits are stored; the payment itself is simulated.
+-- `description` holds the ad body. An approved ad is public while ends_at is in
+-- the future: ends_at = approval time + package duration, set when it is approved.
 -- Deleting an advertiser removes their submissions (CASCADE); the reviewing
 -- admin reference is cleared instead (SET NULL) so the history survives.
 CREATE TABLE IF NOT EXISTS ad_submissions (
@@ -87,10 +89,15 @@ CREATE TABLE IF NOT EXISTS ad_submissions (
   description    TEXT,
   image_url      VARCHAR(500),
   link_url       VARCHAR(500),
+  contact_email  VARCHAR(255),
+  contact_phone  VARCHAR(30),
+  product_price_usd NUMERIC(10, 2),
   status         VARCHAR(20) NOT NULL DEFAULT 'pending',
   payment_status VARCHAR(20) NOT NULL DEFAULT 'unpaid',
   card_last4     CHAR(4),
   amount_usd     NUMERIC(8, 2),
+  paid_at        TIMESTAMP,
+  ends_at        TIMESTAMP,
   reviewed_by    INTEGER REFERENCES users (id) ON DELETE SET NULL,
   reviewed_at    TIMESTAMP,
   review_note    TEXT,

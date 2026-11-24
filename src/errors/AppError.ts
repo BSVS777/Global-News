@@ -44,3 +44,10 @@ export class ConflictError extends AppError {
     super(409, message);
   }
 }
+
+/** The (simulated) card was declined. */
+export class PaymentDeclinedError extends AppError {
+  constructor(message = 'Payment declined') {
+    super(402, message);
+  }
+}
