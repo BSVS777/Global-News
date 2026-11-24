@@ -28,7 +28,7 @@ export function registerRoutes(app: Express, deps: RouteDeps): void {
 
   app.use(healthRouter);
   app.use(createAuthRouter(createAuthController(deps)));
-  app.use(createPublicNewsRouter(createPublicNewsController({ newsService, categoryService })));
+  app.use(createPublicNewsRouter(createPublicNewsController({ newsService, categoryService, adService })));
   app.use(createAdsRouter({ ads: createAdController({ adService, uploads }), uploads }));
   app.use(
     '/admin',

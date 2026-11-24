@@ -1,16 +1,21 @@
 import type { RequestHandler, Response } from 'express';
 import { asyncHandler } from '../middlewares/asyncHandler';
 import { canReadPremium } from '../services/accessPolicy';
+import type { AdService } from '../services/adService';
 import type { CategoryService } from '../services/categoryService';
 import type { NewsService } from '../services/newsService';
 import { newsQuerySchema } from '../validators/newsValidators';
+import { toAdView, type AdView } from './adViewModels';
 import { buildHref, buildPageLinks } from './pagination';
 import { formatDate, PLACEHOLDER_IMAGE, toNewsCardView, toNewsItemView } from './viewModels';
 
 export interface PublicNewsDeps {
   newsService: NewsService;
   categoryService: CategoryService;
+  adService: AdService;
 }
+
+const HOME_AD_LIMIT = 3;
 
 /** The validated id is stored by the `validate(idParamsSchema, 'params')` middleware. */
 export function validatedId(res: Response): number {
@@ -19,10 +24,20 @@ export function validatedId(res: Response): number {
   return params.id;
 }
 
-export function createPublicNewsController({ newsService, categoryService }: PublicNewsDeps) {
+export function createPublicNewsController({ newsService, categoryService, adService }: PublicNewsDeps) {
+  /** Ads are secondary: if loading them fails the news page must still render. */
+  async function liveAds(): Promise<AdView[]> {
+    try {
+      return (await adService.listPublic(HOME_AD_LIMIT)).map(toAdView);
+    } catch (err) {
+      console.error('Could not load ads', err);
+      return [];
+    }
+  }
+
   const home: RequestHandler = asyncHandler(async (req, res) => {
     const filters = newsQuerySchema.parse(req.query);
-    const [page, categories] = await Promise.all([newsService.list(filters), categoryService.list()]);
+    const [page, categories, ads] = await Promise.all([newsService.list(filters), categoryService.list(), liveAds()]);
     const entitled = canReadPremium(req.user);
 
     // Filters other than the page itself, reused by every link on the page.
@@ -43,6 +58,7 @@ export function createPublicNewsController({ newsService, categoryService }: Pub
       ],
       pageLinks: buildPageLinks('/', keep, page.page, page.totalPages),
       clearHref: '/',
+      ads,
     });
   });
 

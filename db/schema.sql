@@ -78,6 +78,12 @@ CREATE TABLE IF NOT EXISTS ad_packages (
 -- Only the last four card digits are stored; the payment itself is simulated.
 -- `description` holds the ad body. An approved ad is public while ends_at is in
 -- the future: ends_at = approval time + package duration, set when it is approved.
+-- Existing databases created before the advertising module need:
+--   ALTER TABLE ad_submissions ADD COLUMN contact_email VARCHAR(255);
+--   ALTER TABLE ad_submissions ADD COLUMN contact_phone VARCHAR(30);
+--   ALTER TABLE ad_submissions ADD COLUMN product_price_usd NUMERIC(10, 2);
+--   ALTER TABLE ad_submissions ADD COLUMN paid_at TIMESTAMP;
+--   ALTER TABLE ad_submissions ADD COLUMN ends_at TIMESTAMP;
 -- Deleting an advertiser removes their submissions (CASCADE); the reviewing
 -- admin reference is cleared instead (SET NULL) so the history survives.
 CREATE TABLE IF NOT EXISTS ad_submissions (

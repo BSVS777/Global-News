@@ -27,4 +27,12 @@
   </div>
   <%- include('partials/pagination', { pageLinks }) %>
 <% } %>
+<% if (locals.ads && ads.length) { %>
+  <section class="mt-5" aria-label="Publicidad">
+    <h2 class="h6 text-uppercase text-muted">Publicidad</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+      <% ads.forEach(function (ad) { %><%- include('partials/ad-card', { ad }) %><% }) %>
+    </div>
+  </section>
+<% } %>
 <%- include('partials/footer') %>
