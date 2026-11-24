@@ -99,6 +99,15 @@ describe('shared layout', () => {
     expect(nav).toContain('aria-current="page"');
   });
 
+  it('includes the weather and exchange-rate widgets on the home page only', async () => {
+    const home = (await request(app).get('/')).text;
+    expect(home).toContain('data-widget="weather"');
+    expect(home).toContain('data-widget="fx"');
+    expect(home).toMatch(/<script[^>]+type="module"[^>]+src="\/js\/widgets\.js"/);
+    expect(home).toContain('Usar mi ubicación');
+    expect((await request(app).get('/plans')).text).not.toContain('data-widget=');
+  });
+
   it('renders the error page inside the shared layout', async () => {
     const res = await request(app).get('/does-not-exist').set('Accept', 'text/html');
     expect(res.status).toBe(404);

@@ -10,6 +10,11 @@
   </form>
 </section>
 
+<div class="row g-4">
+<div class="col-lg-4 col-xl-3 order-lg-2">
+  <%- include('partials/widgets') %>
+</div>
+<div class="col-lg-8 col-xl-9 order-lg-1">
 <div class="gn-chips mb-4" id="categorias" role="group" aria-label="Categorías">
   <% chips.forEach(function (chip) { %>
     <a class="btn btn-sm <%= chip.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= chip.href %>"<%- chip.active ? ' aria-current="true"' : '' %>><%= chip.label %></a>
@@ -32,6 +37,8 @@
   </div>
   <%- include('partials/pagination', { pageLinks }) %>
 <% } %>
+</div>
+</div>
 <% if (locals.ads && ads.length) { %>
   <section class="mt-5" aria-label="Publicidad">
     <h2 class="h6 text-uppercase text-muted">Publicidad</h2>

@@ -1,0 +1,41 @@
+<%#
+  Weather + exchange-rate widgets. Behaviour lives in /js/widgets.js (ES module), keyed by data-widget.
+  The static skeleton below is what visitors see until the script replaces it, and the noscript text covers disabled JS.
+%>
+<aside class="d-grid gap-3 gn-widgets" aria-label="Clima y tipo de cambio">
+  <section class="card gn-widget shadow-sm" data-widget="weather" aria-labelledby="widget-weather-title">
+    <div class="card-header">
+      <h2 class="h6 mb-0" id="widget-weather-title">Clima</h2>
+      <span class="small fw-normal" data-widget-place>San José, Costa Rica</span>
+    </div>
+    <div class="card-body" data-widget-body aria-live="polite" aria-busy="true">
+      <div class="d-grid gap-2" role="status">
+        <span class="gn-skeleton w-50" style="height: 2.5rem"></span>
+        <span class="gn-skeleton w-75" style="height: 1rem"></span>
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <noscript><p class="small text-muted mb-0">Activa JavaScript para ver el clima.</p></noscript>
+    </div>
+    <div class="card-footer bg-transparent">
+      <button type="button" class="btn btn-link btn-sm p-0" data-widget-geolocate>Usar mi ubicación</button>
+      <p class="small text-muted mb-0" data-widget-note aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="card gn-widget shadow-sm" data-widget="fx" aria-labelledby="widget-fx-title">
+    <div class="card-header">
+      <h2 class="h6 mb-0" id="widget-fx-title">Tipo de cambio</h2>
+      <span class="small fw-normal">USD</span>
+    </div>
+    <div class="card-body" data-widget-body aria-live="polite" aria-busy="true">
+      <div class="d-grid gap-2" role="status">
+        <span class="gn-skeleton w-100" style="height: 1.25rem"></span>
+        <span class="gn-skeleton w-100" style="height: 1.25rem"></span>
+        <span class="gn-skeleton w-100" style="height: 1.25rem"></span>
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <noscript><p class="small text-muted mb-0">Activa JavaScript para ver el tipo de cambio.</p></noscript>
+    </div>
+  </section>
+</aside>
+<script type="module" src="/js/widgets.js"></script>
