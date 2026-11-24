@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="GlobalNews">
+  <title>GlobalNews</title>
+  <g>
+  <circle cx="32" cy="32" r="30" fill="#0B3A5C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.92">
+    <ellipse cx="32" cy="32" rx="12" ry="30"/>
+    <path d="M2 32h60"/>
+    <path d="M6.5 19.5Q32 27 57.5 19.5"/>
+    <path d="M6.5 44.5Q32 37 57.5 44.5"/>
+  </g>
+  <rect x="33" y="34" width="29" height="25" rx="4" fill="#B93C0A" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="38" y="39" width="19" height="5" rx="1" fill="#FFFFFF"/>
+  <path d="M38 49.5h19M38 54.5h12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="76" y="44" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" letter-spacing="-0.5"><tspan fill="#0B3A5C">Global</tspan><tspan fill="#B93C0A">News</tspan></text>
+</svg>

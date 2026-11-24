@@ -1,0 +1,64 @@
+<%#
+  Responsive navbar. Items depend on the signed-in role (res.locals.user):
+  anonymous -> Ingresar / Registrarse; client -> Mi cuenta / Salir;
+  advertiser -> Mis anuncios / Paquetes / Salir; admin -> Panel / Salir.
+%>
+<%
+  var navPath = locals.currentPath || '';
+  var navUser = locals.user || null;
+  var navRole = navUser ? navUser.role : null;
+  function navActive(href) {
+    if (href === '/') return navPath === '/';
+    return navPath === href || navPath.indexOf(href + '/') === 0;
+  }
+  function navLink(href, label) {
+    var active = navActive(href);
+    return '<a class="nav-link' + (active ? ' active' : '') + '" href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
+  }
+%>
+<nav class="navbar navbar-expand-lg gn-navbar sticky-top p-0" aria-label="Navegación principal">
+  <div class="container flex-wrap">
+    <a class="navbar-brand" href="/" aria-label="GlobalNews, ir al inicio">
+      <%- include('brand', { variant: 'dark', cls: '' }) %>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-menu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><%- navLink('/', 'Noticias') %></li>
+        <li class="nav-item"><a class="nav-link" href="/#categorias">Categorías</a></li>
+        <li class="nav-item"><%- navLink('/plans', 'Planes') %></li>
+        <% if (navRole === 'advertiser') { %>
+          <li class="nav-item"><%- navLink('/ads/mine', 'Mis anuncios') %></li>
+          <li class="nav-item"><%- navLink('/ads/packages', 'Paquetes') %></li>
+        <% } else if (navRole !== 'admin') { %>
+          <li class="nav-item"><%- navLink('/ads/packages', 'Anúnciate') %></li>
+        <% } %>
+        <% if (navRole === 'admin') { %>
+          <li class="nav-item"><%- navLink('/admin', 'Panel') %></li>
+        <% } %>
+      </ul>
+      <form class="gn-nav-search d-flex me-lg-3" method="get" action="/" role="search">
+        <input type="search" class="form-control form-control-sm" name="q" maxlength="100" placeholder="Buscar noticias" aria-label="Buscar noticias">
+        <button type="submit" class="btn btn-primary btn-sm px-3">Buscar</button>
+      </form>
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        <% if (navRole === 'client') { %>
+          <li class="nav-item"><%- navLink('/dashboard', 'Mi cuenta') %></li>
+        <% } %>
+        <% if (navUser) { %>
+          <li class="nav-item"><span class="gn-nav-user d-block px-2 py-1"><%= navUser.name %></span></li>
+          <li class="nav-item">
+            <form method="post" action="/logout" class="d-inline">
+              <button type="submit" class="btn btn-outline-secondary btn-sm">Salir</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item"><%- navLink('/login', 'Ingresar') %></li>
+          <li class="nav-item"><a class="btn btn-accent btn-sm ms-lg-1 my-1 my-lg-0" href="/register">Registrarse</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

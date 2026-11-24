@@ -14,6 +14,8 @@ declare global {
       user?: AuthUser | null;
       /** One-time message set by the previous request; shown by the flash partial. */
       flash?: FlashMessage | null;
+      /** Request path, used by the navbar to mark the active link. */
+      currentPath?: string;
     }
   }
 }

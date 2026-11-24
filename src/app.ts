@@ -55,6 +55,11 @@ export function createApp(pool: Pool, options: AppOptions = {}): Express {
   // After static assets so file requests do not trigger a user lookup.
   app.use(authenticate(authService, config.nodeEnv));
   app.use(flashMiddleware);
+  // Lets the shared navbar highlight the current section.
+  app.use((req, res, next) => {
+    res.locals.currentPath = req.path;
+    next();
+  });
 
   registerRoutes(app, { pool, authService, config, uploadsDir, paymentGateway: options.paymentGateway });
   options.mountRoutes?.(app);

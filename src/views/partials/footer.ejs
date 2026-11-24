@@ -1,4 +1,42 @@
   </main>
-  <footer class="container py-3 text-muted small">GlobalNews</footer>
+  <% var footerUser = locals.user || null; %>
+  <footer class="gn-footer">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a href="/" aria-label="GlobalNews, ir al inicio" class="d-inline-block mb-3">
+            <%- include('brand', { variant: 'light', cls: 'gn-footer-logo' }) %>
+          </a>
+          <p class="mb-0">Noticias del mundo, con planes para lectores y espacio para anunciantes. Información clara, sin ruido.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h2>Explorar</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="/">Últimas noticias</a></li>
+            <li><a href="/plans">Planes de suscripción</a></li>
+            <li><a href="/ads/packages">Anúnciate con nosotros</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2>Tu cuenta</h2>
+          <ul class="list-unstyled mb-0">
+            <% if (!footerUser) { %>
+              <li><a href="/login">Ingresar</a></li>
+              <li><a href="/register">Registrarse</a></li>
+            <% } else if (footerUser.role === 'advertiser') { %>
+              <li><a href="/ads/mine">Mis anuncios</a></li>
+              <li><a href="/ads/packages">Paquetes</a></li>
+            <% } else if (footerUser.role === 'admin') { %>
+              <li><a href="/admin">Panel de administración</a></li>
+            <% } else { %>
+              <li><a href="/dashboard">Mi cuenta</a></li>
+            <% } %>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary-subtle my-4">
+      <p class="gn-footer-copy mb-0">&copy; <%= new Date().getFullYear() %> GlobalNews. Proyecto académico.</p>
+    </div>
+  </footer>
 </body>
 </html>
