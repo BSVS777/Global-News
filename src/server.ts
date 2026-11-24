@@ -5,7 +5,7 @@ import { createPool } from './db/pool';
 
 const config = loadConfig();
 const pool = createPool(config.databaseUrl);
-const app = createApp(pool);
+const app = createApp(pool, { config });
 
 const server = app.listen(config.port, () => {
   console.log(`GlobalNews listening on http://localhost:${config.port} (${config.nodeEnv})`);
