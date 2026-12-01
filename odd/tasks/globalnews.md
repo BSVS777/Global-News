@@ -1,0 +1,44 @@
+# GlobalNews - feature document
+
+Objective: news portal per `Proyecto Final-Noticias.pdf` (Programacion en Ambiente Web II, 2026).
+Stack (simple): Node 24, Express, TypeScript (strict), PostgreSQL (`pg`, raw SQL), EJS + Bootstrap 5, Zod, bcrypt, JWT in httpOnly cookie, multer, Leaflet + OSM.
+Branch: `feature/globalnews`. Delivery strategy: ask-on-risk. Forecast: ~2500 authored lines (will be sliced by work units).
+TDD: enabled (source: session config "Strict TDD Mode"). Runner: `npx vitest run` (vitest + supertest + pg-mem).
+Environment limits: no local PostgreSQL, Docker daemon not running -> tests run on pg-mem; real Postgres via `docker-compose.yml` (unverified live).
+
+## Architecture decisions (fixed, writers must follow)
+- Layers: `src/routes -> src/controllers -> src/services -> src/models`, plus `src/middlewares`, `src/config`, `src/types`, `src/views` (EJS), `src/public`.
+- `src/app.ts` exports `createApp(pool)`; `src/server.ts` boots it. DB access only via models using an injected `pg` Pool (tests inject pg-mem).
+- Errors: `AppError(status, message)` subclasses; one central `errorHandler`; `asyncHandler` wrapper; 400/401/403/404/500; HTML pages render `error.ejs`, `/api` returns JSON.
+- Validation: Zod schemas in `src/validators`, `validate` middleware.
+- Auth: bcrypt (cost 10), JWT in httpOnly cookie `token`, `authenticate` (optional user in `res.locals.user`), `requireAuth`, `requireRole(...roles)`.
+- Roles: `client`, `advertiser`, `admin` (admin seeded; register allows client|advertiser). Plans (3): `free`, `standard`, `premium`; premium news (`is_premium`) readable only by plan != free or admin.
+- Schema (`db/schema.sql`, plain SQL, pg-mem compatible): roles, plans, users, categories, news (image_url, latitude, longitude, location_name, is_premium, category_id FK, author_id FK), keywords + news_keywords (M:N), ad_packages, ad_submissions (type business|product|advertorial, status pending|approved|rejected, payment_status, card_last4, reviewed_by FK).
+- Payment is simulated (Luhn check, store last4 only, never full card).
+- Widgets: client-side fetch Open-Meteo (weather) + open.er-api.com (FX) with loading/error states.
+- Language: UI copy in Spanish; code/comments/docs in English; README + manual in Spanish.
+
+## Tasks
+- [x] T1 Scaffold, config, DB schema + seed, error handling, test harness (route: delegated; trigger: writer, 2+ files) - commits 203bcb7, e141634, c6a897a; tsc OK, vitest 29/29 (RED observed: 4 files failed on missing modules). Parent spot check re-ran tsc + vitest: pass.
+- [x] T2 Auth, plans, roles, access control (route: delegated; trigger: writer) - commits 1384d32, 32aeedd, dc72579; tsc OK, vitest 71/71 (RED observed: 3 files failed on missing modules). Parent spot check: pass. Review assessment: unavailable (`gentle-ai` CLI not installed).
+- [x] T3 Categories + news CRUD, upload, search/filters, map (route: delegated; trigger: writer) - commits 3eba5fc, cb5fc63, 571314a, 179fd21; tsc OK, vitest 212/212 (RED observed per unit). Parent spot check: pass. Review: unavailable.
+- [x] T4 Advertising module (packages, submit, simulated payment, admin approval) (route: delegated; trigger: writer) - commits 586b0f6, da22193, 427a32d, 5908e55; tsc OK, vitest 331/331 (RED observed per unit). Parent spot check: pass. Review: unavailable.
+- [x] T5 UI: layout, logo, palette, home widgets, views polish, demo mode (route: delegated; trigger: writer; one rate-limit interruption, resumed) - commits 95483fe, 13479ef, 6189708, 18346e2; tsc OK, vitest 371/371 (RED observed for layout + widgets). Parent spot check: pass. NOT verified: browser rendering/responsive/contrast on screen, live Open-Meteo / ExchangeRate calls (no browser tool was available to the writer) -> covered in T6.
+- [x] T6 Docs: README, docker-compose, architecture, screenshots, user manual PDF, visual check (route: delegated; trigger: writer) - commits 58464c4, 27a1eea, aac51b6, cf26f7b, 9b266ef, 712f940, 8fe224d; tsc OK, vitest 371/371, build OK, 33 screenshots via Edge headless, PDF 37 pages. Parent spot check: pass (25 commits, no attribution lines, port 3000 free, uploads dir empty). `.env.example` not touched by T6: Read/Write denied by permission rules (not worked around); it already lists every variable src/config/env.ts reads per writer.
+
+## Acceptance (maps to the 21-criteria rubric)
+Modular TS architecture; relational schema with FKs; bcrypt + role routes; advertiser role; search + category filter; admin CRUD; widgets; logo + palette; central error handling + validation; strict types; docs/manual with screenshots.
+
+## Progress / evidence
+T1 notes: express 5, zod 4, ejs 7, TS 7 (module node16, CommonJS output), bcryptjs. `createApp(pool, { mountRoutes? })`; routers mounted in `src/routes/index.ts`. `validate` replaces req.body; query/params parsed go to `res.locals.validated[source]` (Express 5 read-only). Error JSON `{ error: { status, message, details? } }`. pg-mem limits: no INSERT..SELECT UNION ALL WHERE NOT EXISTS; `initDatabase` skips schema if `roles` exists. Seed admin: admin@globalnews.test / Admin123!. Schema extras: users.plan_id NOT NULL; ad_submissions amount_usd, review_note, reviewed_at; payment_status unpaid|paid.
+T2 notes: `createApp(pool, { config?, mountRoutes? })`; `registerRoutes(app, { pool, authService, config })`; `authenticate` runs globally (res.locals.user null when anonymous); tests use `buildTestApp(pool, { mountRoutes })` from tests/helpers/testApp.ts; `ConflictError` 409 added; register signs in and redirects to /dashboard; /dashboard redirects client->/, advertiser->/ads/mine, admin->/admin (404 until T3/T4); plan labels live in viewModels.ts; header/footer partials are minimal placeholders (T5 replaces).
+T3 notes: DB column `news.body` (forms/API use `content`); added `categories.description` (existing dev DB needs `ALTER TABLE categories ADD COLUMN description VARCHAR(255)`). Search uses `strpos(lower(..), lower($n)) > 0` (pg-mem lacks ILIKE escapes; test helper registers a strpos shim; real Postgres has strpos). Premium: anonymous -> 302 /login, free plan -> 403 premium-required, standard/premium/admin ok; premium excerpt withheld. Upload: memory storage, mimetype + magic bytes, 2 MB, random 32-hex names, `uploadsDir` option in createApp. Admin routes under /admin (news, categories) behind requireRole('admin'); nav in `src/views/admin/_nav.ejs`; flash via 60s cookie middleware. Reusable partials: news-card, pagination, leaflet, flash. Leaflet CDN (unpkg 1.9.4) without SRI; not browser-tested.
+T4 notes: `ad_submissions` gained contact_email, contact_phone, product_price_usd, paid_at, ends_at (ALTERs documented in schema.sql comment; ad body stored in `description`). Expiry via `ends_at` (approval + duration_days). No `is_active` on packages (all listed). Other advertiser's ad -> 404. Payment: `PaymentGateway` interface + `createMockPaymentGateway()` in services/paymentGateway.ts, injected via `createApp(pool, { paymentGateway })`; 4000000000000002 declines (402), others Luhn-valid approve; only last4 + server-side amount stored. Admin: /admin/ads (+ approve/reject), nav entry + pending count. Public: partials/ad-card.ejs in home. Advertiser header link NOT added yet (T5). Inline form script not browser-tested.
+T5 notes: brand in src/public/img/logo*.svg, theme in src/public/css/theme.css (AA contrast table in docs/brand.md), partials navbar/brand/widgets; widgets ES module src/public/js/widgets.js (+ .d.ts); demo mode `npm run demo` (src/demo.ts, pg-mem, port 3000; creds admin@globalnews.test/Admin123!, lector@globalnews.test/Lector123!, anunciante@globalnews.test/Anunciante123!); Bootstrap via CDN with SRI. Navbar "Categorias" links to /#categorias (no dropdown). Edge exists at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (use for screenshots/PDF); Playwright MCP has no Chrome, claude-in-chrome not connected.
+Review: `gentle-ai` CLI not installed, so RDD/assessment unavailable; treated as unreviewed, ordinary checks only.
+
+T6 notes: widgets showed live data in the writer's sandbox (weather + FX); error state only covered by tests. Visual fixes: advertiser navbar wrap, hero placeholder clipped on phones, ".." in rejected-ad notice. Open decisions for the user: on phones widgets sit above the news list (first card ~1600px down); FX widget lists only CRC/EUR/MXN. Not verified: real PostgreSQL (tests use pg-mem), Docker build/run (daemon off; `docker compose config` parsed the YAML), README `.env`/compose steps never run in a container.
+Closing: all 6 tasks done. Push, PR and merge remain the user's decisions. RDD/native review never ran (`gentle-ai` not installed).
+
+## Next step
+User review; then real-Postgres smoke test (`docker compose up -d db`, `npm run db:init`, `npm run db:seed`, `npm run dev`).
