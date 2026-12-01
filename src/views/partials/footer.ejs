@@ -1,7 +1,7 @@
   </main>
   <% var footerUser = locals.user || null; %>
   <footer class="gn-footer">
-    <div class="container py-5">
+    <div class="container">
       <div class="row g-4">
         <div class="col-lg-5">
           <a href="/" aria-label="GlobalNews, ir al inicio" class="d-inline-block mb-3">
@@ -34,8 +34,7 @@
           </ul>
         </div>
       </div>
-      <hr class="border-secondary-subtle my-4">
-      <p class="gn-footer-copy mb-0">&copy; <%= new Date().getFullYear() %> GlobalNews. Proyecto académico.</p>
+      <p class="gn-footer-note">&copy; <%= new Date().getFullYear() %> GlobalNews. Proyecto académico.</p>
     </div>
   </footer>
 </body>

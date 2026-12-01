@@ -1,6 +1,8 @@
 <% if (locals.flash) { %>
+  <%# The label makes the message type readable without relying on colour alone. %>
   <div class="alert alert-<%= flash.type %> alert-dismissible fade show" role="alert">
-    <%= flash.message %>
+    <strong class="gn-alert-label"><%= flash.type === 'success' ? 'Éxito' : 'Error' %></strong>
+    <span class="gn-alert-message"><%= flash.message %></span>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
   </div>
 <% } %>

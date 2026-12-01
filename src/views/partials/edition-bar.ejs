@@ -1,0 +1,21 @@
+<%#
+  Edition bar under the masthead: tagline plus today's date, computed on the server for every request
+  (America/Costa_Rica, the app's default location). Included by partials/header.
+%>
+<%
+  var editionNow = new Date();
+  var editionIso = editionNow.toISOString().slice(0, 10);
+  var editionLabel = editionIso;
+  try {
+    editionIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Costa_Rica', year: 'numeric', month: '2-digit', day: '2-digit' }).format(editionNow);
+    editionLabel = new Intl.DateTimeFormat('es-CR', { timeZone: 'America/Costa_Rica', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(editionNow);
+  } catch (error) {
+    // Runtime without full ICU data: keep the UTC date.
+  }
+%>
+<div class="gn-edition">
+  <div class="container gn-edition-inner">
+    <strong class="gn-edition-title">INFORMACIÓN SIN RUIDO<span class="gn-edition-dot" aria-hidden="true">.</span></strong>
+    <time datetime="<%= editionIso %>"><%= editionLabel %></time>
+  </div>
+</div>
