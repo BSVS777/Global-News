@@ -176,11 +176,12 @@ describe('GET /news/:id', () => {
     expect(res.text).not.toContain('id="news-map"');
   });
 
-  it('shows the cover image when present and the placeholder otherwise', async () => {
+  it('shows the cover image when present and the category cover otherwise', async () => {
     const withCover = await request(app()).get(`/news/${ids.coverId}`);
     expect(withCover.text).toContain('/uploads/abcdefabcdefabcdefabcdefabcdefab.png');
     const without = await request(app()).get(`/news/${ids.plainId}`);
-    expect(without.text).toContain('/img/placeholder.svg');
+    expect(without.text).toContain('gn-cover gn-cover--');
+    expect(without.text).not.toContain('/img/placeholder.svg');
   });
 
   it('answers 400 for malformed ids and 404 for unknown ones', async () => {
