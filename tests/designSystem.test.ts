@@ -32,9 +32,9 @@ describe('theme.css as the single source of truth', () => {
     expect(outside).not.toMatch(/box-shadow:(?!\s*none)[^;]*\d/);
   });
 
-  it('uses no gradients except the decorative stripe, and only system fonts', () => {
-    const withoutStripe = cssWithoutTokens(css).replace(/\.gn-stripe[^{]*\{[^}]*\}/g, '');
-    expect(withoutStripe).not.toContain('gradient(');
+  it('uses no gradients except the decorative stripe and the flat-colour category covers, and only system fonts', () => {
+    const withoutDecor = cssWithoutTokens(css).replace(/\.gn-(?:stripe|cover)[^{]*\{[^}]*\}/g, '');
+    expect(withoutDecor).not.toContain('gradient(');
     expect(css).not.toMatch(/Source Serif|Inter\b|fonts\.googleapis/);
     expect(css).toContain("'Arial Black'");
     expect(css).toContain('Georgia');

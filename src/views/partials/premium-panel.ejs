@@ -1,0 +1,14 @@
+<%#
+  GlobalNews+ call to action: a graphic treatment linking to the real /plans page, not a new product.
+  Shown to visitors who would be asked to upgrade: anonymous users and free-plan users who are not admins
+  (the inverse of services/accessPolicy.canReadPremium, using the user already exposed in res.locals).
+%>
+<% var viewer = locals.user || null; %>
+<% if (!viewer || (viewer.role !== 'admin' && viewer.plan === 'free')) { %>
+<section class="gn-premium-panel" id="premium" aria-labelledby="premium-panel-title">
+  <span class="gn-tag">GlobalNews+</span>
+  <h2 id="premium-panel-title">Más allá del titular.</h2>
+  <p>Accede a análisis y noticias exclusivas para suscriptores.</p>
+  <a class="gn-btn" href="/plans">Ver planes <span aria-hidden="true">&#8599;</span></a>
+</section>
+<% } %>

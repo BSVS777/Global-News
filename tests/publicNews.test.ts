@@ -62,9 +62,10 @@ describe('GET / (home)', () => {
     expect(res.text).toContain('Secret premium body');
   });
 
-  it('uses the placeholder image when a news has no cover and the cover when it has one', async () => {
+  it('shows a category cover (not the placeholder image) when a news has no cover, and the photo when it has one', async () => {
     const res = await request(app()).get('/');
-    expect(res.text).toContain('/img/placeholder.svg');
+    expect(res.text).not.toContain('/img/placeholder.svg');
+    expect(res.text).toContain('class="gn-cover gn-cover--');
     expect(res.text).toContain('/uploads/abcdefabcdefabcdefabcdefabcdefab.png');
   });
 

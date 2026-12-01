@@ -1,0 +1,28 @@
+<%#
+  Category colour in ONE place. Maps a news category to a palette tone from its (accent-insensitive) name,
+  falling back to a stable colour derived from its id. No data change: only presentation.
+  Locals: item (needs categoryId + categoryName), mode = 'tag' (default) | 'cover' (typographic cover for stories without a photo).
+%>
+<%
+  var tagMode = locals.mode || 'tag';
+  var categoryKey = String(item.categoryName || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  var TONE_RULES = [
+    [/econom|negocio|finanza|business|financ|mercado|market/, 'green'],
+    [/deport|sport/, 'orange'],
+    [/cultur|arte|art\b|entreten|music|cine/, 'pink'],
+    [/tecnolog|technolog|ciencia|scien|innovac/, 'blue'],
+    [/mund|world|internacional|global/, 'yellow']
+  ];
+  var FALLBACK_TONES = ['blue', 'green', 'orange', 'pink', 'yellow'];
+  var tone = null;
+  for (var r = 0; r < TONE_RULES.length && !tone; r += 1) {
+    if (TONE_RULES[r][0].test(categoryKey)) tone = TONE_RULES[r][1];
+  }
+  if (!tone) tone = FALLBACK_TONES[Math.abs(Number(item.categoryId) || 0) % FALLBACK_TONES.length];
+  var coverMark = String(item.categoryName || '').trim().split(/\s+/)[0].slice(0, 12);
+%>
+<% if (tagMode === 'cover') { %>
+<div class="gn-cover gn-cover--<%= tone %>" aria-hidden="true"><strong><%= coverMark %></strong></div>
+<% } else { %>
+<a class="gn-tag gn-tag--<%= tone %>" href="/?category=<%= item.categoryId %>"><%= item.categoryName %></a>
+<% } %>
