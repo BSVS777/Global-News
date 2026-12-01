@@ -20,14 +20,17 @@ Environment: `gentle-ai` CLI not installed (no RDD/assessment, no CodeGraph inde
 - Accessibility: skip link, visible focus, AA contrast in both themes, reduced motion, 44px targets, no overflow at 320px.
 
 ## Tasks
-- [ ] R1 Foundation: tokens + base CSS, masthead/navbar, edition bar, footer, flash, theme toggle, remove Google Fonts (route: delegated; trigger: writer)
+- [x] R1 Foundation: tokens + base CSS, masthead/navbar, edition bar, footer, flash, theme toggle, remove Google Fonts (route: delegated; trigger: writer)
 - [ ] R2 Home/listing: intro+search, category bar, feature block, news cards, widgets panels, premium panel, ad block, pagination, empty state (route: delegated; trigger: writer)
 - [ ] R3 Public content views: news-detail, premium-required, plans, login, register, error (route: delegated; trigger: writer)
 - [ ] R4 Advertiser + admin views: ads/*, admin/* (route: delegated; trigger: writer)
 - [ ] R5 Visual verification (Playwright, 1440/768/390/320, light+dark), fixes, final checks (route: delegated; trigger: per-action worker)
 
 ## Progress / evidence
-(none yet)
+- R1 done in commit 4e48de6 (route: delegated writer). RED: 33 of 46 new tests failed before implementation (layout.test.ts, designSystem.test.ts); GREEN: 23 files, 407/407 pass (371 baseline + 36 new); `npx tsc --noEmit` and `npm run build` clean.
+- R1 visual check (Edge, light+dark, 1440/390; plus 320/1000/1200/1280): no horizontal overflow, masthead on one row from 1200px for every role, skip link first focusable, theme toggle persists across reload. Screenshots kept outside the repo.
+- R1 decisions: navbar breakpoint xl (1200px); account area (theme toggle + login/logout) outside the collapse; masthead not sticky; btn-sm 40px, other buttons 44px; edition date computed server-side in America/Costa_Rica; docs/brand.md kept in Spanish like the rest of that file; `.gn-stripe` is the only gradient (flat bands).
+- Handoff to R2: reusable classes `.gn-tag(--blue|green|orange|pink|yellow|red)`, `.gn-eyebrow`, `.gn-stripe`, `.gn-section-title`, `.gn-panel(-title|-body)`, `.gn-btn(--outline|--ink)`, `.gn-article-body`; legacy `.gn-hero`/`.gn-chips`/`.gn-news-card`/`.gn-widget` keep a minimal restyle until R2 recomposes them.
 
 ## Next step
-R1.
+R2.
