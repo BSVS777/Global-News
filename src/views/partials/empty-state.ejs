@@ -1,0 +1,6 @@
+<%# Empty list / no results block. Locals: heading, message, action (optional { href, label }). %>
+<div class="gn-empty" role="status">
+  <h2 class="gn-empty-title"><%= heading %></h2>
+  <p class="gn-empty-text"><%= message %></p>
+  <% if (locals.action) { %><a href="<%= action.href %>" class="gn-btn gn-btn--ink"><%= action.label %></a><% } %>
+</div>

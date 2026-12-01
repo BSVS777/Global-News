@@ -1,0 +1,5 @@
+<%#
+  Accessibility attributes of a form control: aria-invalid when the field has an error and aria-describedby
+  pointing at its hint (#<field>-hint) and/or error (#<field>-error). Locals: field (a literal from the view), errors, hint (optional bool).
+%>
+<%- errors && errors[field] ? ' aria-invalid="true"' : '' %><% var describedBy = (locals.hint ? [field + '-hint'] : []).concat(errors && errors[field] ? [field + '-error'] : []); %><%- describedBy.length ? ' aria-describedby="' + describedBy.join(' ') + '"' : '' %>

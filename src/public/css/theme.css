@@ -827,8 +827,6 @@ a.badge-category:hover { background: var(--gn-yellow); color: var(--gn-on-yellow
 .gn-empty { padding: 2.5rem 1rem; border: 1px dashed var(--gn-line-strong); background: var(--gn-panel); text-align: center; }
 .gn-empty .gn-empty-icon { font-size: 2.25rem; line-height: 1; }
 
-.gn-price { font-family: var(--gn-display); font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; }
-
 .gn-stat { font-family: var(--gn-display); font-size: 2.5rem; font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
 .gn-page-head { margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--gn-text); }
 
@@ -1324,6 +1322,152 @@ a.gn-page.is-current:hover {
   .gn-auth-aside { padding: 20px 16px; }
   .gn-error-copy { padding: 20px 16px; }
   .gn-plan-list li { flex-wrap: wrap; gap: 2px 12px; }
+}
+
+/* ---------- Advertiser (R4): packages, ad form, payment, my ads, ad detail ---------- */
+
+/* Compact page header: user-written titles and admin pages. Thin flat stripe, no pattern. */
+.gn-page-header--compact { padding-block: 4px 18px; }
+.gn-page-header--compact h1 { font-size: clamp(28px, 4.2vw, 48px); letter-spacing: -0.05em; line-height: 1; }
+.gn-page-header--compact .gn-stripe { height: 6px; max-width: 320px; margin-top: 14px; }
+.gn-page-header--compact .gn-stripe::after { display: none; }
+.gn-page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; }
+.gn-note { max-width: 70ch; margin: 18px 0 0; color: var(--gn-muted); font-size: 13px; }
+
+/* Packages: plan-style blocks with the real name, price, duration and description */
+.gn-price {
+  margin: 0;
+  font-family: var(--gn-display);
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.gn-plan-note { margin: auto 0 0; color: var(--gn-muted); font-size: 14px; }
+
+/* Review and payment state: rectangular text tags. The label carries the meaning, colour only reinforces it. */
+.gn-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  background: var(--gn-panel);
+  color: var(--gn-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gn-status--pending { background: var(--gn-yellow); color: var(--gn-on-yellow); }
+.gn-status--approved { background: var(--gn-green); color: var(--gn-on-green); }
+.gn-status--rejected { background: var(--gn-red); color: var(--gn-on-red); }
+.gn-status--paid { background: var(--gn-blue); color: var(--gn-on-blue); }
+.gn-status--unpaid { border-color: var(--gn-line-strong); background: transparent; color: var(--gn-text); }
+.gn-status-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Form / detail layout: content column + package or status column */
+.gn-adv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "main aside";
+  gap: 32px;
+  align-items: start;
+}
+.gn-adv-layout > .gn-form, .gn-adv-main { grid-area: main; min-width: 0; }
+.gn-adv-aside { grid-area: aside; display: grid; gap: 18px; min-width: 0; }
+.gn-adv-layout > .gn-adv-aside.gn-panel { display: block; }
+.gn-field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.gn-field-row--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.gn-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
+.gn-form textarea.form-control { min-height: 160px; }
+
+/* Image uploader: dashed drop area, current image preview and a 44px file button */
+.gn-upload { padding: 16px; border: 1px dashed var(--gn-line-strong); background: var(--gn-surface); }
+.gn-upload-current { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 13px; color: var(--gn-muted); }
+.gn-upload-thumb { display: block; flex: 0 0 auto; max-width: 140px; max-height: 120px; border: 1px solid var(--gn-line); background: var(--gn-panel); object-fit: contain; }
+.gn-upload .form-control { padding: 0 12px 0 0; line-height: 42px; }
+.gn-upload .form-control::file-selector-button {
+  min-height: 42px;
+  margin: 0 12px 0 0;
+  padding: 0 16px;
+  border: 0;
+  border-right: 1px solid var(--gn-line-strong);
+  border-radius: 0;
+  background: var(--gn-invert-bg);
+  color: var(--gn-invert-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 42px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Payment: plain card form beside an amount summary */
+.gn-pay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas: "form summary";
+  gap: 32px;
+  align-items: start;
+}
+.gn-pay > .gn-form { grid-area: form; min-width: 0; }
+.gn-pay-summary { grid-area: summary; min-width: 0; border-top: 6px solid var(--gn-text); }
+.gn-pay-amount { margin: 0 0 14px; font-family: var(--gn-display); font-size: clamp(36px, 4vw, 52px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; overflow-wrap: anywhere; }
+
+/* Label / value list shared by the payment summary, the package panels and the admin detail */
+.gn-dl { margin: 0; }
+.gn-dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gn-line); font-size: 14px; }
+.gn-dl > div:first-child { border-top: 2px solid var(--gn-text); }
+.gn-dl dt { flex: 0 0 auto; color: var(--gn-muted); font-weight: 700; }
+.gn-dl dd { min-width: 0; margin: 0; text-align: right; overflow-wrap: anywhere; }
+.gn-panel-note { margin: 12px 0 0; font-size: 13px; color: var(--gn-muted); }
+.gn-panel-body > .gn-price + .gn-dl { margin-top: 14px; }
+
+/* Ad detail: status panel with text notes, content column */
+.gn-status-panel .gn-panel-body { display: grid; gap: 14px; }
+.gn-status-note { margin: 0; padding: 10px 12px; border-left: 6px solid var(--gn-line-strong); background: var(--gn-surface); font-size: 14px; overflow-wrap: anywhere; }
+.gn-status-note--rejected { border-left-color: var(--gn-danger-text); }
+.gn-status-note--pending { border-left-color: var(--gn-yellow); }
+.gn-status-note--approved { border-left-color: var(--gn-success-text); }
+.gn-adv-image { display: block; max-width: 100%; max-height: 320px; margin-bottom: 20px; border: 1px solid var(--gn-line); object-fit: contain; }
+.gn-adv-body { max-width: 70ch; margin: 0 0 24px; font-size: 16px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.gn-actions-stack { display: grid; gap: 10px; margin-top: 16px; }
+.gn-actions-stack .gn-btn { width: 100%; white-space: normal; }
+
+/* My ads: table on desktop, stacked label/value rows on small screens */
+.gn-table-title { font-weight: 700; overflow-wrap: anywhere; }
+.gn-table-actions { white-space: nowrap; text-align: right; }
+
+@media (max-width: 1050px) {
+  .gn-adv-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; }
+  .gn-pay { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
+}
+
+@media (max-width: 900px) {
+  .gn-adv-layout, .gn-pay { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .gn-adv-layout { grid-template-areas: "aside" "main"; }
+  .gn-pay { grid-template-areas: "summary" "form"; }
+}
+
+@media (max-width: 700px) {
+  .gn-field-row, .gn-field-row--wide { grid-template-columns: minmax(0, 1fr); }
+  .gn-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .gn-table--stack, .gn-table--stack tbody, .gn-table--stack tr, .gn-table--stack td { display: block; width: 100%; }
+  .gn-table--stack tr { padding: 6px 0; border-bottom: 2px solid var(--gn-text); }
+  .gn-table--stack td { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 12px; border: 0; text-align: right; }
+  .gn-table--stack td::before { content: attr(data-label); flex: 0 0 6.5rem; color: var(--gn-muted); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; }
+  .gn-table--stack .gn-table-actions { justify-content: flex-end; flex-wrap: wrap; white-space: normal; }
+  .gn-table--stack .gn-table-actions::before { flex-basis: 100%; }
+}
+
+@media (max-width: 410px) {
+  .gn-upload { padding: 12px; }
+  .gn-upload-current { flex-direction: column; align-items: flex-start; }
+  .gn-form-actions .gn-btn { width: 100%; }
 }
 
 /* ---------- Desktop (>= 1200px): one row. Compact first, roomier from 1400px ---------- */

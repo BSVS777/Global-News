@@ -1,2 +1,3 @@
-<span class="badge <%= ad.statusBadge %>" data-ad-status="<%= ad.status %>"><%= ad.statusLabel %></span>
-<span class="badge <%= ad.paymentBadge %>" data-ad-payment="<%= ad.paymentStatus %>"><%= ad.paymentLabel %></span>
+<%# Review and payment state of an ad as rectangular text tags (never colour alone). Locals: ad. %>
+<span class="gn-status gn-status--<%= ad.status %>" data-ad-status="<%= ad.status %>"><%= ad.statusLabel %></span>
+<span class="gn-status gn-status--<%= ad.paymentStatus %>" data-ad-payment="<%= ad.paymentStatus %>"><%= ad.paymentLabel %></span>
