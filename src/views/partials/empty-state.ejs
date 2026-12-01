@@ -1,6 +1,6 @@
-<%# Empty list / no results block. Locals: heading, message, action (optional { href, label }). %>
+<%# Empty list / no results block. Locals: heading, message, cta (optional { href, label }; not named `action` to avoid clashing with form views). %>
 <div class="gn-empty" role="status">
   <h2 class="gn-empty-title"><%= heading %></h2>
   <p class="gn-empty-text"><%= message %></p>
-  <% if (locals.action) { %><a href="<%= action.href %>" class="gn-btn gn-btn--ink"><%= action.label %></a><% } %>
+  <% if (locals.cta) { %><a href="<%= cta.href %>" class="gn-btn gn-btn--ink"><%= cta.label %></a><% } %>
 </div>

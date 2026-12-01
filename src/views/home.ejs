@@ -51,7 +51,7 @@
 <div class="gn-below">
   <div class="gn-feed">
     <% if (items.length === 0) { %>
-      <%- include('partials/empty-state', { heading: 'Sin resultados', message: 'No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.', action: { href: clearHref, label: 'Ver todas' } }) %>
+      <%- include('partials/empty-state', { heading: 'Sin resultados', message: 'No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.', cta: { href: clearHref, label: 'Ver todas' } }) %>
     <% } else if (gridItems.length) { %>
       <div class="gn-news-grid">
         <% gridItems.forEach(function (item) { %><%- include('partials/news-card', { item }) %><% }) %>

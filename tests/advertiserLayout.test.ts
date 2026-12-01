@@ -93,7 +93,7 @@ describe('partials/empty-state', () => {
     const html = await ejs.renderFile(path.join(VIEWS, 'partials', 'empty-state.ejs'), {
       heading: 'Nada por aquí',
       message: 'Sin elementos.',
-      action: { href: '/somewhere', label: 'Ir' },
+      cta: { href: '/somewhere', label: 'Ir' },
     });
     expect(html).toMatch(/<div class="gn-empty"[^>]*role="status"/);
     expect(html).toContain('Nada por aquí');

@@ -25,7 +25,7 @@
             <td><%= ad.typeLabel %></td>
             <td><%= ad.packageName %></td>
             <td><span class="gn-status-group"><%- include('../partials/ad-badges', { ad }) %></span></td>
-            <td><%= ad.dateLabel %></td>
+            <td class="text-nowrap"><%= ad.dateLabel %></td>
             <td class="gn-table-actions"><a class="btn btn-sm btn-outline-primary" href="/admin/ads/<%= ad.id %>">Revisar</a></td>
           </tr>
         <% }) %>

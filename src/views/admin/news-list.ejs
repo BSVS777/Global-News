@@ -1,5 +1,5 @@
 <%- include('../partials/header', { title }) %>
-<%- include('../partials/admin-header', { heading: 'Noticias', section: 'news', action: { href: '/admin/news/new', label: 'Nueva noticia' } }) %>
+<%- include('../partials/admin-header', { heading: 'Noticias', section: 'news', primaryAction: { href: '/admin/news/new', label: 'Nueva noticia' } }) %>
 
 <div class="gn-toolbar">
   <form class="gn-toolbar-search" method="get" action="/admin/news" role="search">
@@ -11,7 +11,7 @@
 </div>
 
 <% if (items.length === 0) { %>
-  <%- include('../partials/empty-state', { heading: 'Sin noticias', message: 'No hay noticias para mostrar.', action: { href: '/admin/news/new', label: 'Crear la primera noticia' } }) %>
+  <%- include('../partials/empty-state', { heading: 'Sin noticias', message: 'No hay noticias para mostrar.', cta: { href: '/admin/news/new', label: 'Crear la primera noticia' } }) %>
 <% } else { %>
   <div class="table-responsive">
     <table class="table gn-table table-hover align-middle">
@@ -25,7 +25,7 @@
             <td><a class="gn-table-title" href="/news/<%= item.id %>"><%= item.title %></a></td>
             <td><%= item.categoryName %></td>
             <td><% if (item.isPremium) { %><span class="gn-status gn-status--premium">Premium</span><% } else { %><span class="gn-status gn-status--free">Gratis</span><% } %></td>
-            <td><%= item.dateLabel %></td>
+            <td class="text-nowrap"><%= item.dateLabel %></td>
             <td class="gn-table-actions">
               <a class="btn btn-sm btn-outline-primary" href="/admin/news/<%= item.id %>/edit">Editar</a>
               <form class="d-inline" method="post" action="/admin/news/<%= item.id %>/delete" onsubmit="return confirm('¿Eliminar esta noticia? Esta acción no se puede deshacer.');">

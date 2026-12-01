@@ -1,6 +1,6 @@
 <%- include('../partials/header', { title }) %>
 <%- include('../partials/page-header', {
-  eyebrow: ad ? 'Editar anuncio' : 'Nuevo anuncio',
+  eyebrow: 'Anunciantes',
   heading: title,
   headingId: 'ad-form-title',
   lead: 'Completa el contenido que verá el público. Un administrador lo revisa antes de publicarlo.'
@@ -18,7 +18,7 @@
     <div class="gn-panel-body">
       <p class="gn-price"><%= adPackage.priceLabel %></p>
       <dl class="gn-dl">
-        <div><dt>Paquete</dt><dd><%= adPackage.name %></dd></div>
+        <div><dt>Nombre</dt><dd><%= adPackage.name %></dd></div>
         <div><dt>Publicación</dt><dd><%= adPackage.durationLabel %></dd></div>
       </dl>
     </div>

@@ -1,8 +1,8 @@
 <%- include('../partials/header', { title }) %>
-<%- include('../partials/admin-header', { heading: 'Categorías', section: 'categories', action: { href: '/admin/categories/new', label: 'Nueva categoría' } }) %>
+<%- include('../partials/admin-header', { heading: 'Categorías', section: 'categories', primaryAction: { href: '/admin/categories/new', label: 'Nueva categoría' } }) %>
 
 <% if (categories.length === 0) { %>
-  <%- include('../partials/empty-state', { heading: 'Sin categorías', message: 'Aún no hay categorías.', action: { href: '/admin/categories/new', label: 'Crear la primera categoría' } }) %>
+  <%- include('../partials/empty-state', { heading: 'Sin categorías', message: 'Aún no hay categorías.', cta: { href: '/admin/categories/new', label: 'Crear la primera categoría' } }) %>
 <% } else { %>
   <div class="table-responsive">
     <table class="table gn-table table-hover align-middle">

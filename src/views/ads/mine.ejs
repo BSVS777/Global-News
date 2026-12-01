@@ -7,7 +7,7 @@
 }) %>
 <p class="gn-page-actions"><a class="gn-btn" href="/ads/packages">Nuevo anuncio <span aria-hidden="true">&#8599;</span></a></p>
 <% if (ads.length === 0) { %>
-  <%- include('../partials/empty-state', { heading: 'Aún no has enviado anuncios', message: 'Elige un paquete para empezar.', action: { href: '/ads/packages', label: 'Elegir paquete' } }) %>
+  <%- include('../partials/empty-state', { heading: 'Aún no has enviado anuncios', message: 'Elige un paquete para empezar.', cta: { href: '/ads/packages', label: 'Elegir paquete' } }) %>
 <% } else { %>
   <div class="table-responsive">
     <table class="table gn-table gn-table--stack align-middle">
@@ -22,7 +22,7 @@
             <td data-label="Tipo"><%= ad.typeLabel %></td>
             <td data-label="Paquete"><%= ad.packageName %> (<%= ad.priceLabel %>)</td>
             <td data-label="Estado"><span class="gn-status-group"><%- include('../partials/ad-badges', { ad }) %></span></td>
-            <td data-label="Enviado"><%= ad.dateLabel %></td>
+            <td data-label="Enviado" class="gn-table-date"><%= ad.dateLabel %></td>
             <td data-label="Acciones" class="gn-table-actions">
               <% if (ad.canPay) { %><a class="btn btn-sm btn-success" href="/ads/<%= ad.id %>/pay">Pagar</a><% } %>
               <% if (ad.canEdit) { %><a class="btn btn-sm btn-outline-primary" href="/ads/<%= ad.id %>/edit">Editar</a><% } %>

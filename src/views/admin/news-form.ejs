@@ -54,6 +54,7 @@
     <div class="gn-split-aside">
       <fieldset class="gn-location">
         <legend class="gn-legend">Ubicación (opcional)</legend>
+        <div class="gn-location-body">
         <p class="form-text mt-0" id="location-hint">Haz clic en el mapa para fijar el punto o escribe las coordenadas.</p>
         <div id="news-map" class="gn-map" data-editable="true" data-lat="<%= values.latitude || '' %>" data-lng="<%= values.longitude || '' %>"></div>
         <p id="news-map-fallback" class="gn-map-fallback" hidden>No se pudo cargar el mapa. Escribe las coordenadas manualmente.</p>
@@ -75,6 +76,7 @@
           <%- include('../partials/field-error', { field: 'location_name', errors }) %>
         </div>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-location">Quitar ubicación</button>
+        </div>
       </fieldset>
     </div>
   </div>

@@ -91,9 +91,13 @@ describe('admin navigation and header', () => {
     },
   );
 
+  it('does not leak a form `action` local into the header as a button', async () => {
+    for (const url of ['/admin/news/new', '/admin/categories/new']) expect(await page(url)).not.toContain('gn-admin-action');
+  });
+
   it('renders the shared header with an optional primary action', async () => {
     const file = path.join(VIEWS, 'partials', 'admin-header.ejs');
-    const withAction = await ejs.renderFile(file, { heading: 'Noticias', section: 'news', action: { href: '/admin/news/new', label: 'Nueva noticia' } });
+    const withAction = await ejs.renderFile(file, { heading: 'Noticias', section: 'news', primaryAction: { href: '/admin/news/new', label: 'Nueva noticia' } });
     expect(withAction).toContain('href="/admin/news/new"');
     expect(withAction).toContain('Nueva noticia');
     const without = await ejs.renderFile(file, { heading: 'Panel', section: 'dashboard' });

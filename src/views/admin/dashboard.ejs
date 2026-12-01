@@ -10,7 +10,7 @@
     { href: '/admin/categories/new', label: 'Nueva categoría' }
   ] }) %>
   <%- include('../partials/admin-stat', { label: 'Usuarios registrados', value: counts.users, countAttr: 'data-count-users' }) %>
-  <%- include('../partials/admin-stat', { label: 'Anuncios pendientes de revisión', value: counts.pendingAds, countAttr: 'data-count-ads', actions: [
+  <%- include('../partials/admin-stat', { label: 'Anuncios pendientes', value: counts.pendingAds, countAttr: 'data-count-ads', actions: [
     { href: '/admin/ads?status=pending', label: 'Revisar anuncios', primary: true }
   ] }) %>
 </div>
