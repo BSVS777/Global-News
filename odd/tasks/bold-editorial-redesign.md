@@ -21,7 +21,7 @@ Environment: `gentle-ai` CLI not installed (no RDD/assessment, no CodeGraph inde
 
 ## Tasks
 - [x] R1 Foundation: tokens + base CSS, masthead/navbar, edition bar, footer, flash, theme toggle, remove Google Fonts (route: delegated; trigger: writer)
-- [ ] R2 Home/listing: intro+search, category bar, feature block, news cards, widgets panels, premium panel, ad block, pagination, empty state (route: delegated; trigger: writer)
+- [x] R2 Home/listing: intro+search, category bar, feature block, news cards, widgets panels, premium panel, ad block, pagination, empty state (route: delegated; trigger: writer) - commit 5330446
 - [ ] R3 Public content views: news-detail, premium-required, plans, login, register, error (route: delegated; trigger: writer)
 - [ ] R4 Advertiser + admin views: ads/*, admin/* (route: delegated; trigger: writer)
 - [ ] R5 Visual verification (Playwright, 1440/768/390/320, light+dark), fixes, final checks (route: delegated; trigger: per-action worker)
@@ -31,6 +31,11 @@ Environment: `gentle-ai` CLI not installed (no RDD/assessment, no CodeGraph inde
 - R1 visual check (Edge, light+dark, 1440/390; plus 320/1000/1200/1280): no horizontal overflow, masthead on one row from 1200px for every role, skip link first focusable, theme toggle persists across reload. Screenshots kept outside the repo.
 - R1 decisions: navbar breakpoint xl (1200px); account area (theme toggle + login/logout) outside the collapse; masthead not sticky; btn-sm 40px, other buttons 44px; edition date computed server-side in America/Costa_Rica; docs/brand.md kept in Spanish like the rest of that file; `.gn-stripe` is the only gradient (flat bands).
 - Handoff to R2: reusable classes `.gn-tag(--blue|green|orange|pink|yellow|red)`, `.gn-eyebrow`, `.gn-stripe`, `.gn-section-title`, `.gn-panel(-title|-body)`, `.gn-btn(--outline|--ink)`, `.gn-article-body`; legacy `.gn-hero`/`.gn-chips`/`.gn-news-card`/`.gn-widget` keep a minimal restyle until R2 recomposes them.
+- R2 done in commit 5330446 (route: delegated writer). RED: tests/homeLayout.test.ts, 19 of 21 new tests failed before implementation. GREEN: 24 files, 428/428 pass (407 + 21 new); `npx tsc --noEmit` and `npm run build` clean.
+- R2 assertions changed (old markup legitimately replaced): publicNews "placeholder image" test now expects a category cover and no `/img/placeholder.svg`; designSystem gradient test now also allows flat-colour patterns inside `.gn-cover` rules (not only `.gn-stripe`).
+- R2 visual check (Edge, demo with 19 news incl. photos, long title, premium, 1 ad; `/`, `/?q=`, `/?category=`, `/?page=2`; 1440/768/390/320; light+dark): no horizontal overflow in all 32 captures, widgets reach data state, focus ring visible on chips, feature button, mini/card titles, current page, geolocate button, premium CTA and ad CTA in both themes. Screenshots kept outside the repo.
+- R2 decisions: lead only when no q, no category and the active page link is page 1 (derived in the view from `pageLinks`); premium panel shown when `!user || (role !== 'admin' && plan === 'free')` (inverse of `canReadPremium`); DOM order feed -> sidebar so widgets follow the feed on mobile with no CSS reordering; `partials/pagination.ejs` is shared with admin news list and now renders `.gn-pagination` (Bootstrap `.pagination` mapping removed); `.gn-hero`, `.gn-news-card`, `.badge-ad` and the `.gn-widget .card-header` rules were removed (no other view used them); `.gn-chips`, `.gn-empty`, `.badge-category/-premium` kept for admin/detail views (R3/R4); widgets.js untouched (same classes/data hooks); world category maps to yellow, other unknown categories to a stable id-based palette colour.
+- Handoff to R3/R4: reusable `partials/category-tag.ejs` (tag/cover), `partials/premium-tag.ejs`, `.gn-cover--*`, `.gn-tags`, `.gn-meta`, `.gn-premium-panel`, `.gn-page`; legacy `.gn-chips`, `.gn-empty` icon, `.badge-category`, `.badge-premium` still used outside the home.
 
 ## Next step
-R2.
+R3.
