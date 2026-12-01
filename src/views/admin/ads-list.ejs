@@ -1,36 +1,36 @@
 <%- include('../partials/header', { title }) %>
-<h1 class="h3 mb-3">Panel de administración</h1>
-<%- include('_nav', { section: 'ads' }) %>
+<%- include('../partials/admin-header', { heading: 'Anuncios', section: 'ads' }) %>
 
-<div class="gn-chips mb-3" role="group" aria-label="Filtrar por estado">
+<div class="gn-categories" role="group" aria-label="Filtrar por estado">
   <% filters.forEach(function (filter) { %>
-    <a class="btn btn-sm <%= filter.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= filter.href %>"<%- filter.active ? ' aria-current="true"' : '' %>><%= filter.label %></a>
+    <a class="gn-category<%= filter.active ? ' is-active' : '' %>" href="<%= filter.href %>"<%- filter.active ? ' aria-current="true"' : '' %>><%= filter.label %></a>
   <% }) %>
+  <p class="gn-category-count" role="status"><%= ads.length %> <%= ads.length === 1 ? 'anuncio' : 'anuncios' %></p>
 </div>
 
 <% if (ads.length === 0) { %>
-  <div class="gn-empty" role="status"><p class="gn-empty-icon mb-2" aria-hidden="true">&#128226;</p><h2 class="h5">Sin anuncios</h2><p class="text-muted mb-0">No hay anuncios para mostrar con este filtro.</p></div>
+  <%- include('../partials/empty-state', { heading: 'Sin anuncios', message: 'No hay anuncios para mostrar con este filtro.' }) %>
 <% } else { %>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="table gn-table table-hover align-middle">
+      <caption class="visually-hidden">Anuncios enviados por los anunciantes</caption>
       <thead>
         <tr><th scope="col">Anuncio</th><th scope="col">Anunciante</th><th scope="col">Tipo</th><th scope="col">Paquete</th><th scope="col">Estado</th><th scope="col">Enviado</th><th scope="col" class="text-end">Acciones</th></tr>
       </thead>
       <tbody>
         <% ads.forEach(function (ad) { %>
           <tr data-ad-row>
-            <td><a href="/admin/ads/<%= ad.id %>"><%= ad.title %></a></td>
+            <td><a class="gn-table-title" href="/admin/ads/<%= ad.id %>"><%= ad.title %></a></td>
             <td><%= ad.advertiserName %></td>
             <td><%= ad.typeLabel %></td>
             <td><%= ad.packageName %></td>
-            <td><%- include('../partials/ad-badges', { ad }) %></td>
+            <td><span class="gn-status-group"><%- include('../partials/ad-badges', { ad }) %></span></td>
             <td><%= ad.dateLabel %></td>
-            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/admin/ads/<%= ad.id %>">Revisar</a></td>
+            <td class="gn-table-actions"><a class="btn btn-sm btn-outline-primary" href="/admin/ads/<%= ad.id %>">Revisar</a></td>
           </tr>
         <% }) %>
       </tbody>
     </table>
   </div>
-  <p class="text-muted small"><%= ads.length %> <%= ads.length === 1 ? 'anuncio' : 'anuncios' %></p>
 <% } %>
 <%- include('../partials/footer') %>

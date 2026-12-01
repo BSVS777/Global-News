@@ -113,3 +113,15 @@ Los estados nunca dependen solo del color: las alertas llevan una etiqueta de te
 * **Mis anuncios**: tabla en `.table-responsive`; por debajo de 700 px cada fila se apila con etiqueta/valor (`.gn-table--stack`, `data-label`). Sin icono emoji en el estado vacío (`partials/empty-state.ejs`, también usada por la portada).
 * **Detalle**: panel "Estado" con las etiquetas de texto y las notas (motivo del rechazo, pendiente de revisión, aprobado hasta), panel "Paquete" con acciones.
 * **CSS**: sección "Advertiser (R4)" de `theme.css`; se movió `.gn-price` a esa sección con tipografía de titular.
+
+## Administración (Bold Editorial, R4)
+
+* **Criterio**: componentes funcionales y neutros; sin tramas ni franjas sobre datos. Solo el encabezado de página lleva la franja delgada de 6 px (`gn-page-header--compact`).
+* **Encabezado y navegación**: `partials/admin-header.ejs` (encabezado compacto + acción primaria opcional + `admin/_nav.ejs`). La navegación es `<nav class="gn-admin-nav" aria-label="Administración">`; la sección activa lleva `aria-current="page"`, fondo invertido y subrayado de 3 px (no solo color). Se muestra también en formularios y en el detalle de anuncio.
+* **Panel**: cuatro bloques `partials/admin-stat.ejs` (barra negra con el título, número grande en tipografía de titular y acciones) con las cuentas reales de noticias, categorías, usuarios y anuncios pendientes; se conservan los ganchos `data-count-*`.
+* **Tablas**: `.table.gn-table` dentro de `.table-responsive` (desplazamiento horizontal solo dentro del contenedor; la página no se desborda), fila de encabezado negra, separadores y hover. Acciones con botones de texto (Editar, Eliminar, Revisar); los formularios de borrado conservan método, ruta y `confirm()`.
+* **Filtros y búsqueda**: `.gn-toolbar` con buscador rotulado, botón de texto y total (`role="status"`); en anuncios, la misma franja de filtros de la portada (`.gn-categories`) con `aria-current` y subrayado en el filtro activo.
+* **Estados y vacíos**: etiquetas de texto `.gn-status--premium` / `--free` para el plan de la noticia y las de anuncio de R4; estados vacíos con `partials/empty-state.ejs`, sin emojis.
+* **Formularios**: `.gn-form` con etiquetas visibles, errores junto al campo (`aria-invalid` + `aria-describedby` con `field-aria` / `field-error`) y error general con `role="alert"`. El formulario de noticia es de dos columnas (contenido + panel "Ubicación" con el mapa editable); `#news-map`, `#latitude`, `#longitude`, `#clear-location`, `name`, `enctype` y la subida de portada no cambian. El interruptor premium es ahora un bloque seleccionable `.gn-choice`.
+* **Detalle de anuncio**: panel "Detalles" con las etiquetas de estado y datos del pago simulado y panel "Revisión" con aprobar / rechazar (mismas rutas, motivo obligatorio con etiqueta visible).
+* **CSS**: sección "Admin (R4)" de `theme.css`; puntos de ruptura 1050/900/700/410.

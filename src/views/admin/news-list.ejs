@@ -1,31 +1,32 @@
 <%- include('../partials/header', { title }) %>
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h1 class="h3 mb-0">Panel de administración</h1>
-  <a class="btn btn-primary" href="/admin/news/new">Nueva noticia</a>
-</div>
-<%- include('_nav', { section: 'news' }) %>
+<%- include('../partials/admin-header', { heading: 'Noticias', section: 'news', action: { href: '/admin/news/new', label: 'Nueva noticia' } }) %>
 
-<form class="d-flex gap-2 mb-3" method="get" action="/admin/news" role="search">
-  <input type="search" class="form-control" name="q" value="<%= q %>" maxlength="100" placeholder="Buscar noticias" aria-label="Buscar noticias">
-  <button type="submit" class="btn btn-outline-secondary">Buscar</button>
-</form>
+<div class="gn-toolbar">
+  <form class="gn-toolbar-search" method="get" action="/admin/news" role="search">
+    <input type="search" class="form-control" name="q" value="<%= q %>" maxlength="100" placeholder="Buscar noticias" aria-label="Buscar noticias">
+    <button type="submit" class="gn-btn gn-btn--ink">Buscar</button>
+    <% if (q) { %><a class="btn btn-link" href="/admin/news">Quitar búsqueda</a><% } %>
+  </form>
+  <p class="gn-toolbar-meta" role="status"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
+</div>
 
 <% if (items.length === 0) { %>
-  <div class="gn-empty" role="status"><p class="gn-empty-icon mb-2" aria-hidden="true">&#128240;</p><h2 class="h5">Sin noticias</h2><p class="text-muted mb-3">No hay noticias para mostrar.</p><a class="btn btn-primary" href="/admin/news/new">Crear la primera noticia</a></div>
+  <%- include('../partials/empty-state', { heading: 'Sin noticias', message: 'No hay noticias para mostrar.', action: { href: '/admin/news/new', label: 'Crear la primera noticia' } }) %>
 <% } else { %>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="table gn-table table-hover align-middle">
+      <caption class="visually-hidden">Noticias publicadas</caption>
       <thead>
         <tr><th scope="col">Título</th><th scope="col">Categoría</th><th scope="col">Plan</th><th scope="col">Fecha</th><th scope="col" class="text-end">Acciones</th></tr>
       </thead>
       <tbody>
         <% items.forEach(function (item) { %>
           <tr>
-            <td><a href="/news/<%= item.id %>"><%= item.title %></a></td>
+            <td><a class="gn-table-title" href="/news/<%= item.id %>"><%= item.title %></a></td>
             <td><%= item.categoryName %></td>
-            <td><% if (item.isPremium) { %><span class="badge badge-premium"><span aria-hidden="true">&#128274;</span> Premium</span><% } else { %><span class="badge text-bg-secondary">Gratis</span><% } %></td>
+            <td><% if (item.isPremium) { %><span class="gn-status gn-status--premium">Premium</span><% } else { %><span class="gn-status gn-status--free">Gratis</span><% } %></td>
             <td><%= item.dateLabel %></td>
-            <td class="text-end text-nowrap">
+            <td class="gn-table-actions">
               <a class="btn btn-sm btn-outline-primary" href="/admin/news/<%= item.id %>/edit">Editar</a>
               <form class="d-inline" method="post" action="/admin/news/<%= item.id %>/delete" onsubmit="return confirm('¿Eliminar esta noticia? Esta acción no se puede deshacer.');">
                 <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
@@ -36,7 +37,6 @@
       </tbody>
     </table>
   </div>
-  <p class="text-muted small"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
   <%- include('../partials/pagination', { pageLinks }) %>
 <% } %>
 <%- include('../partials/footer') %>

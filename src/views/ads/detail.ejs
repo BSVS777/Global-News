@@ -5,8 +5,8 @@
   headingId: 'ad-title',
   compact: true
 }) %>
-<div class="gn-adv-layout gn-adv-layout--detail">
-  <aside class="gn-adv-aside">
+<div class="gn-split gn-split--detail">
+  <aside class="gn-split-aside">
     <section class="gn-panel gn-status-panel" aria-labelledby="ad-status-title">
       <h2 class="gn-panel-title" id="ad-status-title">Estado</h2>
       <div class="gn-panel-body">
@@ -40,7 +40,7 @@
       </div>
     </section>
   </aside>
-  <article class="gn-adv-main gn-adv-content">
+  <article class="gn-split-main gn-adv-content">
     <% if (ad.imageUrl) { %><img class="gn-adv-image" src="<%= ad.imageUrl %>" alt=""><% } %>
     <p class="gn-adv-body"><%= ad.body %></p>
     <% if (ad.productPriceLabel || ad.contactEmail || ad.contactPhone || ad.isHttpLink) { %>
