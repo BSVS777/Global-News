@@ -1,0 +1,33 @@
+# GlobalNews - Bold Editorial redesign (feature document)
+
+Objective: restyle every existing EJS view to the "Bold Editorial" design system. Keep all features, routes, HTTP contracts, auth, paywall, models, schema, validators and business rules unchanged.
+Design source (outside repo): `C:\Users\uyv31\Downloads\Proyecto_BD\design` (DESIGN.md, CLAUDE.design.md, design-tokens.css, reference.html, references/*.webp). Visual reference = `reference.html`.
+Branch: `feature/bold-editorial` (from `feature/globalnews`). Delivery strategy: ask-on-risk; forecast ~2000 authored changed lines -> chain strategy (stacked-to-main | feature-branch-chain) still to be asked before any PR; push/PR/merge stay the user's decisions.
+TDD: enabled (source: session config "Strict TDD Mode"). Runner: `npx vitest run` (vitest + supertest + pg-mem). Baseline: 22 files, 371/371 pass.
+Environment: `gentle-ai` CLI not installed (no RDD/assessment, no CodeGraph index). Playwright via `playwright-core` + Edge (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`), demo server `npm run demo` (pg-mem, port 3000; creds in odd/tasks/globalnews.md).
+
+## Decisions (writers must follow)
+- No new frameworks/deps. Bootstrap 5 CDN stays (forms/admin use it) but is overridden through tokens; all custom styles centralized in `src/public/css/theme.css` (tokens first, then base, layout, components, per-area sections). No duplicated hex values outside the token block.
+- Fonts: system stack only (Arial / Arial Black / Georgia for long article body). Remove the Google Fonts links (design forbids CDN fonts without authorization).
+- Radius 0, no gradients/shadows/glass, tags rectangular, tilt <= 3deg only on decorative accents (never on news titles or forms).
+- Light theme default + dark theme via `data-theme="dark"` on `<html>` (small `src/public/js/theme.js`, localStorage + prefers-color-scheme, toggle in masthead with aria-pressed). Also set Bootstrap `data-bs-theme` for consistency.
+- Official logo kept (`partials/brand.ejs`, `logo-light.svg` on the black masthead). The yellow tilted wordmark of the prototype is NOT adopted without authorization.
+- Home: feature block (1 large + 2 secondary) only on unfiltered page 1 (first 3 items of the page); grid shows the rest of the page, so nothing is duplicated or dropped; with search/category/page>1 show results only. No controller/model change.
+- Category colour tags are derived in the view from the real category name/id via a small partial/helper; no new data, no demo text.
+- No-image cards: CSS/typographic category cover (never broken-image icon).
+- Premium: explicit tag, paywall unchanged (server-side), no restricted content in HTML.
+- Ads: visibly labelled "Publicidad". Widgets (weather/FX) keep JS, states and geolocation.
+- Accessibility: skip link, visible focus, AA contrast in both themes, reduced motion, 44px targets, no overflow at 320px.
+
+## Tasks
+- [ ] R1 Foundation: tokens + base CSS, masthead/navbar, edition bar, footer, flash, theme toggle, remove Google Fonts (route: delegated; trigger: writer)
+- [ ] R2 Home/listing: intro+search, category bar, feature block, news cards, widgets panels, premium panel, ad block, pagination, empty state (route: delegated; trigger: writer)
+- [ ] R3 Public content views: news-detail, premium-required, plans, login, register, error (route: delegated; trigger: writer)
+- [ ] R4 Advertiser + admin views: ads/*, admin/* (route: delegated; trigger: writer)
+- [ ] R5 Visual verification (Playwright, 1440/768/390/320, light+dark), fixes, final checks (route: delegated; trigger: per-action worker)
+
+## Progress / evidence
+(none yet)
+
+## Next step
+R1.
