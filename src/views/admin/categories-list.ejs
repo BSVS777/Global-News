@@ -1,31 +1,32 @@
 <%- include('../partials/header', { title }) %>
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h1 class="h3 mb-0">Panel de administración</h1>
-  <a class="btn btn-primary" href="/admin/categories/new">Nueva categoría</a>
-</div>
-<%- include('_nav', { section: 'categories' }) %>
+<%- include('../partials/admin-header', { heading: 'Categorías', section: 'categories', primaryAction: { href: '/admin/categories/new', label: 'Nueva categoría' } }) %>
 
-<div class="table-responsive">
-  <table class="table table-hover align-middle">
-    <thead>
-      <tr><th scope="col">Nombre</th><th scope="col">Descripción</th><th scope="col">Noticias</th><th scope="col" class="text-end">Acciones</th></tr>
-    </thead>
-    <tbody>
-      <% categories.forEach(function (c) { %>
-        <tr>
-          <td><a href="/?category=<%= c.id %>"><%= c.name %></a></td>
-          <td><%= c.description || '' %></td>
-          <td><%= c.newsCount %></td>
-          <td class="text-end text-nowrap">
-            <a class="btn btn-sm btn-outline-primary" href="/admin/categories/<%= c.id %>/edit">Editar</a>
-            <form class="d-inline" method="post" action="/admin/categories/<%= c.id %>/delete" onsubmit="return confirm('¿Eliminar esta categoría?');">
-              <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
-            </form>
-          </td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
-</div>
-<p class="text-muted small">Una categoría con noticias asociadas no se puede eliminar.</p>
+<% if (categories.length === 0) { %>
+  <%- include('../partials/empty-state', { heading: 'Sin categorías', message: 'Aún no hay categorías.', cta: { href: '/admin/categories/new', label: 'Crear la primera categoría' } }) %>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table gn-table table-hover align-middle">
+      <caption class="visually-hidden">Categorías</caption>
+      <thead>
+        <tr><th scope="col">Nombre</th><th scope="col">Descripción</th><th scope="col">Noticias</th><th scope="col" class="text-end">Acciones</th></tr>
+      </thead>
+      <tbody>
+        <% categories.forEach(function (c) { %>
+          <tr>
+            <td><a class="gn-table-title" href="/?category=<%= c.id %>"><%= c.name %></a></td>
+            <td><%= c.description || '' %></td>
+            <td><%= c.newsCount %></td>
+            <td class="gn-table-actions">
+              <a class="btn btn-sm btn-outline-primary" href="/admin/categories/<%= c.id %>/edit">Editar</a>
+              <form class="d-inline" method="post" action="/admin/categories/<%= c.id %>/delete" onsubmit="return confirm('¿Eliminar esta categoría?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<p class="gn-note">Una categoría con noticias asociadas no se puede eliminar.</p>
 <%- include('../partials/footer') %>

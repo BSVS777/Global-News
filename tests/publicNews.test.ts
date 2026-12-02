@@ -62,9 +62,10 @@ describe('GET / (home)', () => {
     expect(res.text).toContain('Secret premium body');
   });
 
-  it('uses the placeholder image when a news has no cover and the cover when it has one', async () => {
+  it('shows a category cover (not the placeholder image) when a news has no cover, and the photo when it has one', async () => {
     const res = await request(app()).get('/');
-    expect(res.text).toContain('/img/placeholder.svg');
+    expect(res.text).not.toContain('/img/placeholder.svg');
+    expect(res.text).toContain('class="gn-cover gn-cover--');
     expect(res.text).toContain('/uploads/abcdefabcdefabcdefabcdefabcdefab.png');
   });
 
@@ -175,11 +176,12 @@ describe('GET /news/:id', () => {
     expect(res.text).not.toContain('id="news-map"');
   });
 
-  it('shows the cover image when present and the placeholder otherwise', async () => {
+  it('shows the cover image when present and the category cover otherwise', async () => {
     const withCover = await request(app()).get(`/news/${ids.coverId}`);
     expect(withCover.text).toContain('/uploads/abcdefabcdefabcdefabcdefabcdefab.png');
     const without = await request(app()).get(`/news/${ids.plainId}`);
-    expect(without.text).toContain('/img/placeholder.svg');
+    expect(without.text).toContain('gn-cover gn-cover--');
+    expect(without.text).not.toContain('/img/placeholder.svg');
   });
 
   it('answers 400 for malformed ids and 404 for unknown ones', async () => {

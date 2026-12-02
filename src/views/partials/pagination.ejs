@@ -1,12 +1,15 @@
+<%# Server-side pagination (links come from the controller). 44px square buttons, current page marked beyond colour. %>
 <% if (pageLinks.length) { %>
-  <nav aria-label="Paginación de noticias" class="mt-4">
-    <ul class="pagination justify-content-center flex-wrap">
+  <nav aria-label="Paginación de noticias" class="gn-pagination">
+    <ul class="gn-pages">
       <% pageLinks.forEach(function (link) { %>
-        <li class="page-item<%= link.active ? ' active' : '' %><%= link.disabled ? ' disabled' : '' %>">
+        <li>
           <% if (link.disabled) { %>
-            <span class="page-link"><%= link.label %></span>
+            <span class="gn-page gn-page--disabled" aria-disabled="true"><%= link.label %></span>
+          <% } else if (link.active) { %>
+            <a class="gn-page is-current" href="<%= link.href %>" aria-current="page"><%= link.label %></a>
           <% } else { %>
-            <a class="page-link" href="<%= link.href %>"<%- link.active ? ' aria-current="page"' : '' %>><%= link.label %></a>
+            <a class="gn-page" href="<%= link.href %>"><%= link.label %></a>
           <% } %>
         </li>
       <% }) %>

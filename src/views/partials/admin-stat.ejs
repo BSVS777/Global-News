@@ -1,0 +1,15 @@
+<%#
+  Dashboard stat block: ink title bar, big number and optional actions.
+  Locals: label, value, countAttr (data-* hook kept for the tests and scripts), actions (optional [{ href, label, primary }]).
+%>
+<section class="gn-stat-block gn-panel" aria-label="<%= label %>">
+  <h2 class="gn-panel-title"><%= label %></h2>
+  <div class="gn-stat-body">
+    <p class="gn-stat" <%- countAttr %>><%= value %></p>
+    <% if (locals.actions && actions.length) { %>
+      <div class="gn-stat-actions">
+        <% actions.forEach(function (a) { %><a class="btn btn-sm <%= a.primary ? 'btn-primary' : 'btn-outline-primary' %>" href="<%= a.href %>"><%= a.label %></a><% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>

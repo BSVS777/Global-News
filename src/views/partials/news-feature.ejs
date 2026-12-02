@@ -1,0 +1,20 @@
+<%# Large feature: ink block, copy left, media right. Only rendered on the unfiltered first page. Locals: item. %>
+<article class="gn-feature" data-news-card data-news-block="feature" data-news-id="<%= item.id %>">
+  <div class="gn-feature-copy">
+    <div class="gn-tags">
+      <%- include('category-tag', { item }) %>
+      <% if (item.isPremium) { %><%- include('premium-tag') %><% } %>
+    </div>
+    <div>
+      <h2 class="gn-feature-title"><a href="<%= item.href %>"><%= item.title %></a></h2>
+      <% if (item.locked) { %>
+        <p class="gn-locked">Contenido exclusivo para suscriptores. <a href="/plans">Ver planes</a></p>
+      <% } else if (item.excerpt) { %>
+        <p class="gn-feature-excerpt"><%= item.excerpt %></p>
+      <% } %>
+    </div>
+    <p class="gn-meta"><time datetime="<%= item.createdAt.toISOString() %>"><%= item.dateLabel %></time></p>
+    <a class="gn-btn" href="<%= item.href %>" aria-label="Leer noticia: <%= item.title %>">Leer noticia <span aria-hidden="true">&#8599;</span></a>
+  </div>
+  <div class="gn-feature-art"><%- include('news-media', { item, lazy: false }) %></div>
+</article>

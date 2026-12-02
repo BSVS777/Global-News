@@ -1,6 +1,16 @@
-<ul class="nav nav-pills mb-4" aria-label="Administración">
-  <li class="nav-item"><a class="nav-link<%= section === 'dashboard' ? ' active' : '' %>" href="/admin">Panel</a></li>
-  <li class="nav-item"><a class="nav-link<%= section === 'news' ? ' active' : '' %>" href="/admin/news">Noticias</a></li>
-  <li class="nav-item"><a class="nav-link<%= section === 'categories' ? ' active' : '' %>" href="/admin/categories">Categorías</a></li>
-  <li class="nav-item"><a class="nav-link<%= section === 'ads' ? ' active' : '' %>" href="/admin/ads">Anuncios</a></li>
-</ul>
+<%# Admin section navigation. Locals: section ('dashboard' | 'news' | 'categories' | 'ads'). The active entry is underlined and carries aria-current, not only a colour. %>
+<%
+  var items = [
+    { key: 'dashboard', href: '/admin', label: 'Panel' },
+    { key: 'news', href: '/admin/news', label: 'Noticias' },
+    { key: 'categories', href: '/admin/categories', label: 'Categorías' },
+    { key: 'ads', href: '/admin/ads', label: 'Anuncios' }
+  ];
+%>
+<nav class="gn-admin-nav" aria-label="Administración">
+  <ul>
+    <% items.forEach(function (item) { var active = section === item.key; %>
+      <li><a class="gn-admin-link<%= active ? ' is-active' : '' %>" href="<%= item.href %>"<%- active ? ' aria-current="page"' : '' %>><%= item.label %></a></li>
+    <% }) %>
+  </ul>
+</nav>

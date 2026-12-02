@@ -1,28 +1,33 @@
 <%- include('partials/header', { title }) %>
-<div class="row justify-content-center">
-  <div class="col-md-7 col-lg-5 col-xl-4">
-    <div class="card shadow-sm gn-auth-card">
-      <div class="card-body p-4">
-        <h1 class="h3 mb-1">Iniciar sesión</h1>
-        <p class="text-muted small mb-3">Accede para leer contenido premium o gestionar tus anuncios.</p>
-        <% if (error) { %>
-          <div class="alert alert-danger" role="alert"><%= error %></div>
-        <% } %>
-        <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
-        <form method="post" action="/login" novalidate>
-          <div class="mb-3">
-            <label for="email" class="form-label">Correo electrónico</label>
-            <input type="email" class="form-control<%= error ? ' is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>" autocomplete="username" required>
-          </div>
-          <div class="mb-3">
-            <label for="password" class="form-label">Contraseña</label>
-            <input type="password" class="form-control<%= error ? ' is-invalid' : '' %>" id="password" name="password" autocomplete="current-password" required>
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Ingresar</button>
-        </form>
-        <p class="text-center small mt-3 mb-0">¿Aún no tienes cuenta? <a href="/register">Crear cuenta</a></p>
+<div class="gn-auth">
+  <section class="gn-auth-main" aria-labelledby="login-title">
+    <%- include('partials/page-header', {
+      eyebrow: 'Tu cuenta',
+      heading: 'Iniciar sesión',
+      headingId: 'login-title',
+      lead: 'Accede para leer contenido premium o gestionar tus anuncios.'
+    }) %>
+    <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
+    <form class="gn-form" method="post" action="/login" novalidate>
+      <% if (error) { %>
+        <div class="gn-form-error" id="login-error" role="alert"><strong class="gn-alert-label">Error</strong> <span><%= error %></span></div>
+      <% } %>
+      <div class="gn-field">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control<%= error ? ' is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>"<%- error ? ' aria-invalid="true" aria-describedby="login-error"' : '' %> autocomplete="username" required>
       </div>
-    </div>
-  </div>
+      <div class="gn-field">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control<%= error ? ' is-invalid' : '' %>" id="password" name="password"<%- error ? ' aria-invalid="true" aria-describedby="login-error"' : '' %> autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="gn-btn gn-form-submit">Ingresar <span aria-hidden="true">&#8599;</span></button>
+    </form>
+  </section>
+  <aside class="gn-auth-aside" aria-labelledby="login-aside-title">
+    <span class="gn-tag">Registro</span>
+    <h2 id="login-aside-title">¿Aún no tienes cuenta?</h2>
+    <p>Elige tu tipo de cuenta y el plan que mejor se adapte a ti.</p>
+    <a class="gn-btn" href="/register">Crear cuenta <span aria-hidden="true">&#8599;</span></a>
+  </aside>
 </div>
 <%- include('partials/footer') %>

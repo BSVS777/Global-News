@@ -1,32 +1,38 @@
 <%- include('../partials/header', { title }) %>
-<h1 class="h3 mb-2">Anúnciate en GlobalNews</h1>
-<p class="text-muted">Elige un paquete, envía tu contenido y paga en línea. Un administrador revisará tu anuncio antes de publicarlo.</p>
+<%- include('../partials/page-header', {
+  eyebrow: 'Anunciantes',
+  heading: 'Anúnciate en GlobalNews',
+  headingId: 'packages-title',
+  lead: 'Elige un paquete, envía tu contenido y paga en línea. Un administrador revisará tu anuncio antes de publicarlo.'
+}) %>
 <% const isAdvertiser = locals.user && user.role === 'advertiser'; %>
-<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+<div class="gn-plans gn-packages">
   <% packages.forEach(function (p) { %>
-    <div class="col">
-      <div class="card h-100 shadow-sm gn-card-hover" data-ad-package>
-        <div class="card-body d-flex flex-column">
-          <h2 class="h5 card-title"><%= p.name %></h2>
-          <p class="gn-price mb-1"><%= p.priceLabel %></p>
-          <p class="text-muted"><%= p.durationLabel %> de publicación</p>
-          <p class="card-text"><%= p.description %></p>
-          <div class="mt-auto">
-            <% if (isAdvertiser) { %>
-              <a class="btn btn-primary" href="/ads/new?package=<%= p.id %>">Elegir este paquete</a>
-            <% } else if (locals.user) { %>
-              <p class="small text-muted mb-0">Necesitas una cuenta de anunciante para contratar este paquete.</p>
-            <% } else { %>
-              <a class="btn btn-primary" href="/login">Inicia sesión para anunciarte</a>
-            <% } %>
-          </div>
-        </div>
+    <article class="gn-plan gn-plan--package" data-ad-package aria-labelledby="package-<%= p.id %>-title">
+      <div class="gn-plan-head">
+        <h2 id="package-<%= p.id %>-title"><%= p.name %></h2>
+        <span class="gn-tag gn-tag--blue"><%= p.durationLabel %></span>
       </div>
-    </div>
+      <div class="gn-plan-body">
+        <p class="gn-price"><%= p.priceLabel %></p>
+        <p class="gn-plan-summary"><%= p.description %></p>
+        <ul class="gn-plan-list">
+          <li><span>Publicación</span> <strong><%= p.durationLabel %></strong></li>
+          <li><span>Revisión</span> <strong>Antes de publicar</strong></li>
+        </ul>
+        <% if (isAdvertiser) { %>
+          <a class="gn-btn" href="/ads/new?package=<%= p.id %>">Elegir este paquete</a>
+        <% } else if (locals.user) { %>
+          <p class="gn-plan-note">Necesitas una cuenta de anunciante para contratar este paquete.</p>
+        <% } else { %>
+          <a class="gn-btn gn-btn--ink" href="/login">Inicia sesión para anunciarte</a>
+        <% } %>
+      </div>
+    </article>
   <% }) %>
 </div>
 <% if (!locals.user) { %>
-  <p class="small">¿Aún no tienes cuenta? <a href="/register">Regístrate como anunciante</a>.</p>
+  <p class="gn-note">¿Aún no tienes cuenta? <a href="/register">Regístrate como anunciante</a>.</p>
 <% } %>
-<p class="small text-muted">Los pagos son simulados: no se realiza ningún cobro real.</p>
+<p class="gn-note">Los pagos son simulados: no se realiza ningún cobro real.</p>
 <%- include('../partials/footer') %>

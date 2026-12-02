@@ -1,0 +1,5 @@
+<%#
+  Photo when the story has one, otherwise the typographic category cover.
+  Locals: item, lazy (default true; false for the feature image).
+%>
+<% if (item.imageUrl) { %><img src="<%= item.imageUrl %>" alt="<%= item.title %>"<%- locals.lazy === false ? '' : ' loading="lazy"' %> decoding="async"><% } else { %><%- include('category-tag', { item, mode: 'cover' }) %><% } %>
