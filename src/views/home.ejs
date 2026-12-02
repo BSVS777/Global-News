@@ -1,50 +1,74 @@
 <%- include('partials/header', { title }) %>
-<section class="gn-hero mb-4" aria-labelledby="home-title">
-  <p class="gn-eyebrow">Noticias del mundo</p>
-  <h1 id="home-title">Últimas noticias</h1>
-  <p class="mb-3">Lo que importa, explicado con claridad. Busca por título, contenido o palabra clave.</p>
-  <form class="d-flex gap-2" method="get" action="/" role="search">
+<%
+  // Lead block (1 feature + 2 secondary) only on the unfiltered first page. The remaining items of that page go to the
+  // grid, so every item appears exactly once and pagination (done by the server) is untouched.
+  var currentPage = pageLinks.find(function (link) { return link.active; });
+  var onFirstPage = !currentPage || currentPage.label === '1';
+  var filtered = Boolean(q) || Boolean(selectedCategoryId);
+  var showLead = !filtered && onFirstPage && items.length > 0;
+  var featured = showLead ? items.slice(0, 1) : [];
+  var secondary = showLead ? items.slice(1, 3) : [];
+  var gridItems = showLead ? items.slice(3) : items;
+%>
+<section class="gn-intro" aria-labelledby="home-title">
+  <div class="gn-intro-copy">
+    <p class="gn-eyebrow">01 / El mundo en perspectiva</p>
+    <h1 id="home-title">Últimas noticias<span class="gn-accent">.</span></h1>
+    <p class="gn-intro-text">Lo que importa, explicado con claridad. Busca por título, contenido o palabra clave.</p>
+  </div>
+  <form class="gn-search" method="get" action="/" role="search">
     <% if (selectedCategoryId) { %><input type="hidden" name="category" value="<%= selectedCategoryId %>"><% } %>
-    <input type="search" class="form-control form-control-lg" name="q" value="<%= q %>" maxlength="100" placeholder="Buscar noticias" aria-label="Buscar noticias">
-    <button type="submit" class="btn btn-accent btn-lg px-4">Buscar</button>
+    <input type="search" class="form-control" name="q" value="<%= q %>" maxlength="100" placeholder="Busca una noticia" aria-label="Buscar noticias">
+    <button type="submit" class="gn-btn gn-btn--ink">Buscar <span aria-hidden="true">&#8599;</span></button>
   </form>
 </section>
 
-<div class="row g-4">
-<div class="col-lg-4 col-xl-3 order-lg-2">
-  <%- include('partials/widgets') %>
-</div>
-<div class="col-lg-8 col-xl-9 order-lg-1">
-<div class="gn-chips mb-4" id="categorias" role="group" aria-label="Categorías">
+<div class="gn-categories" id="categorias" role="group" aria-label="Categorías">
   <% chips.forEach(function (chip) { %>
-    <a class="btn btn-sm <%= chip.active ? 'btn-primary active' : 'btn-outline-secondary' %>" href="<%= chip.href %>"<%- chip.active ? ' aria-current="true"' : '' %>><%= chip.label %></a>
+    <a class="gn-category<%= chip.active ? ' is-active' : '' %>" href="<%= chip.href %>"<%- chip.active ? ' aria-current="true"' : '' %>><%= chip.label %></a>
   <% }) %>
+  <p class="gn-category-count" role="status"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
 </div>
 
-<% if (items.length === 0) { %>
-  <div class="gn-empty" role="status">
-    <p class="gn-empty-icon mb-2" aria-hidden="true">&#128269;</p>
-    <h2 class="h5">Sin resultados</h2>
-    <p class="text-muted mb-3">No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.</p>
-    <a href="<%= clearHref %>" class="btn btn-primary">Ver todas</a>
-  </div>
-<% } else { %>
-  <p class="text-muted small"><%= total %> <%= total === 1 ? 'noticia' : 'noticias' %></p>
-  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-    <% items.forEach(function (item) { %>
-      <%- include('partials/news-card', { item }) %>
-    <% }) %>
-  </div>
-  <%- include('partials/pagination', { pageLinks }) %>
-<% } %>
-</div>
-</div>
-<% if (locals.ads && ads.length) { %>
-  <section class="mt-5" aria-label="Publicidad">
-    <h2 class="h6 text-uppercase text-muted">Publicidad</h2>
-    <div class="row row-cols-1 row-cols-md-3 g-3">
-      <% ads.forEach(function (ad) { %><%- include('partials/ad-card', { ad }) %><% }) %>
-    </div>
+<% if (showLead) { %>
+  <section class="gn-lead<%= secondary.length ? '' : ' gn-lead--solo' %>" aria-label="Noticias destacadas" data-news-lead>
+    <% featured.forEach(function (item) { %><%- include('partials/news-feature', { item }) %><% }) %>
+    <% if (secondary.length) { %>
+      <div class="gn-secondary">
+        <% secondary.forEach(function (item) { %><%- include('partials/news-mini', { item }) %><% }) %>
+      </div>
+    <% } %>
   </section>
 <% } %>
+
+<% if (gridItems.length) { %>
+  <% if (!filtered) { %><div class="gn-stripe" aria-hidden="true"></div><% } %>
+  <div class="gn-section-title">
+    <span class="gn-section-index">02 /</span>
+    <h2><%= filtered || !onFirstPage ? 'Resultados.' : 'En el radar.' %></h2>
+  </div>
+<% } %>
+<div class="gn-below">
+  <div class="gn-feed">
+    <% if (items.length === 0) { %>
+      <div class="gn-empty" role="status">
+        <h2 class="h5">Sin resultados</h2>
+        <p class="text-muted mb-3">No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.</p>
+        <a href="<%= clearHref %>" class="gn-btn gn-btn--ink">Ver todas</a>
+      </div>
+    <% } else if (gridItems.length) { %>
+      <div class="gn-news-grid">
+        <% gridItems.forEach(function (item) { %><%- include('partials/news-card', { item }) %><% }) %>
+      </div>
+      <%- include('partials/pagination', { pageLinks }) %>
+    <% } %>
+
+    <% if (locals.ads && ads.length) { %>
+      <section class="gn-ads" aria-label="Publicidad">
+        <% ads.forEach(function (ad) { %><%- include('partials/ad-card', { ad }) %><% }) %>
+      </section>
+    <% } %>
+  </div>
+  <%- include('partials/widgets') %>
+</div>
 <%- include('partials/footer') %>

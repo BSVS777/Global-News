@@ -80,3 +80,15 @@ Los estados nunca dependen solo del color: las alertas llevan una etiqueta de te
 * Pie negro con filete amarillo de 9 px y el crédito académico.
 * Botones de 44 px de alto (40 px en `.btn-sm`); se respeta `prefers-reduced-motion`.
 * Componentes compartidos para las siguientes vistas: `.gn-tag`, `.gn-eyebrow`, `.gn-stripe`, `.gn-section-title`, `.gn-panel` / `.gn-panel-title`, `.gn-btn` (+ `--outline`, `--ink`).
+
+## Portada (Bold Editorial, R2)
+
+* **Introducción**: etiqueta `01 / El mundo en perspectiva`, H1 fluido "Últimas noticias." (`clamp(48px, 7vw, 100px)`, punto en `--gn-link`) y buscador rectangular (`method=get`, `action=/`, campo `q`, categoría oculta).
+* **Barra de categorías**: filtros rectangulares entre filetes de 2px; la categoría activa es amarilla, subrayada y lleva `aria-current`; al final, el total real (`role="status"`).
+* **Bloque destacado** (solo portada sin búsqueda ni categoría, página 1): 1 noticia grande (fondo negro) + 2 secundarias; el resto de la página va a la cuadrícula "En el radar.", así nada se duplica ni se pierde al paginar. Con búsqueda, categoría o página > 1 se muestra solo "Resultados.".
+* **Etiquetas de categoría**: `partials/category-tag.ejs` es el único lugar que asigna color (por nombre, con color estable derivado del id si no hay coincidencia): economía verde, deportes naranja, cultura rosa, tecnología azul, mundo amarillo. Sin imagen, la misma partial dibuja una portada tipográfica `.gn-cover--<color>` (patrones planos, sin icono de imagen rota).
+* **Premium**: etiqueta "Premium" explícita (`.gn-tag--premium`) y panel GlobalNews+ en la barra lateral con enlace a `/plans`; el panel se muestra a visitantes anónimos y a usuarios del plan gratuito que no son administradores (inverso de `canReadPremium`).
+* **Orden móvil**: el DOM es noticias -> barra lateral, así que en móvil los paneles (clima, tipo de cambio, GlobalNews+) quedan después del listado, como indica el diseño.
+* **Publicidad**: bloque con borde, filete superior negro y etiqueta visible "Publicidad".
+* **Paginación**: botones cuadrados de 44px; la página actual es amarilla, con borde negro, subrayada y `aria-current="page"`; Anterior/Siguiente deshabilitados con `aria-disabled`.
+* Los degradados solo se permiten en `.gn-stripe` y en las portadas `.gn-cover` (franjas y tramas de color plano).
