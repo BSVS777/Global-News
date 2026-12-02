@@ -1,0 +1,11 @@
+<%#
+  Page header shared by the account, plan, advertiser and admin views: eyebrow, display H1 (with the accent full stop) and a decorative stripe.
+  Locals: eyebrow, heading, headingId (default 'page-title'), lead (optional supporting sentence),
+  compact (optional: smaller H1 and a thin stripe, for admin pages and user-written titles).
+%>
+<header class="gn-page-header<%= locals.compact ? ' gn-page-header--compact' : '' %>">
+  <p class="gn-eyebrow"><%= eyebrow %></p>
+  <h1 id="<%= locals.headingId || 'page-title' %>"><%= heading %><span class="gn-accent">.</span></h1>
+  <% if (locals.lead) { %><p class="gn-page-lead"><%= lead %></p><% } %>
+  <div class="gn-stripe" aria-hidden="true"></div>
+</header>

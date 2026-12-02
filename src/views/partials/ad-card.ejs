@@ -1,13 +1,12 @@
-<div class="col">
-  <article class="card h-100 border-warning-subtle gn-card-hover" data-ad-card>
-    <% if (ad.imageUrl) { %><img src="<%= ad.imageUrl %>" class="card-img-top" alt="" style="height: 140px; object-fit: cover;" loading="lazy"><% } %>
-    <div class="card-body d-flex flex-column">
-      <span class="badge badge-ad align-self-start mb-2">Publicidad</span>
-      <h3 class="h6 card-title"><%= ad.title %></h3>
-      <p class="card-text small"><%= ad.excerpt %></p>
-      <% if (ad.isHttpLink) { %>
-        <a class="small mt-auto" href="<%= ad.linkUrl %>" rel="sponsored noopener noreferrer" target="_blank">Más información</a>
-      <% } %>
-    </div>
-  </article>
-</div>
+<%# Public ad block: bordered, always labelled "Publicidad", separate from the news. Locals: ad. %>
+<article class="gn-ad" data-ad-card>
+  <% if (ad.imageUrl) { %><img class="gn-ad-media" src="<%= ad.imageUrl %>" alt="" loading="lazy" decoding="async"><% } %>
+  <div class="gn-ad-copy">
+    <p class="gn-eyebrow gn-ad-label">Publicidad</p>
+    <h3 class="gn-ad-title"><%= ad.title %></h3>
+    <p class="gn-ad-text"><%= ad.excerpt %></p>
+  </div>
+  <% if (ad.isHttpLink) { %>
+    <a class="gn-btn gn-btn--outline gn-ad-cta" href="<%= ad.linkUrl %>" rel="sponsored noopener noreferrer" target="_blank">Más información <span aria-hidden="true">&#8599;</span></a>
+  <% } %>
+</article>

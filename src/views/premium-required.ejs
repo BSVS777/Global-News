@@ -1,12 +1,15 @@
 <%- include('partials/header', { title }) %>
-<div class="gn-empty mx-auto" style="max-width: 560px;">
-  <p class="gn-empty-icon mb-2" aria-hidden="true">&#128274;</p>
-  <p class="gn-eyebrow">Contenido premium</p>
-  <h1 class="h3">Disponible para suscriptores</h1>
-  <p class="text-muted">"<%= newsTitle %>" está disponible solo para suscriptores de los planes Estándar y Premium. Tu plan actual no incluye este contenido.</p>
-  <p class="mb-0">
-    <a class="btn btn-accent" href="/plans">Ver planes</a>
-    <a class="btn btn-link" href="/">Volver al inicio</a>
-  </p>
-</div>
+<section class="gn-gate" aria-labelledby="gate-title">
+  <div class="gn-gate-block">
+    <div class="gn-tags"><%- include('partials/premium-tag') %></div>
+    <p class="gn-gate-kicker">Contenido para suscriptores</p>
+    <h1 id="gate-title">Disponible para suscriptores<span class="gn-accent">.</span></h1>
+    <p class="gn-gate-story">"<%= newsTitle %>"</p>
+    <p class="gn-gate-text">Esta noticia está disponible solo para suscriptores de los planes Estándar y Premium. Tu plan actual no incluye este contenido.</p>
+    <p class="gn-gate-actions">
+      <a class="gn-btn" href="/plans">Ver planes <span aria-hidden="true">&#8599;</span></a>
+      <a class="gn-btn gn-btn--outline" href="/">Volver al inicio</a>
+    </p>
+  </div>
+</section>
 <%- include('partials/footer') %>

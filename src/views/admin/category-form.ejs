@@ -1,26 +1,25 @@
 <%- include('../partials/header', { title }) %>
-<h1 class="h3 mb-3"><%= title %></h1>
-<%- include('_nav', { section: 'categories' }) %>
-<div class="row">
-  <div class="col-md-8 col-lg-6">
+<%- include('../partials/admin-header', { heading: title, section: 'categories' }) %>
+<div class="gn-form-wrap">
+  <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
+  <form class="gn-form" method="post" action="<%= action %>" novalidate>
     <% if (error) { %>
-      <div class="alert alert-danger" role="alert"><%= error %></div>
+      <div class="gn-form-error" id="category-form-error" role="alert"><strong class="gn-alert-label">Error</strong> <span><%= error %></span></div>
     <% } %>
-    <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
-    <form method="post" action="<%= action %>" novalidate>
-      <div class="mb-3">
-        <label for="name" class="form-label">Nombre</label>
-        <input type="text" class="form-control<%= errors.name ? ' is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" maxlength="60" required>
-        <% if (errors.name) { %><div class="invalid-feedback"><%= errors.name %></div><% } %>
-      </div>
-      <div class="mb-3">
-        <label for="description" class="form-label">Descripción (opcional)</label>
-        <input type="text" class="form-control<%= errors.description ? ' is-invalid' : '' %>" id="description" name="description" value="<%= values.description || '' %>" maxlength="255">
-        <% if (errors.description) { %><div class="invalid-feedback"><%= errors.description %></div><% } %>
-      </div>
-      <button type="submit" class="btn btn-primary">Guardar</button>
+    <div class="gn-field">
+      <label for="name" class="form-label">Nombre</label>
+      <input type="text" class="form-control<%= errors.name ? ' is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" maxlength="60"<%- include('../partials/field-aria', { field: 'name', errors }) %> required>
+      <%- include('../partials/field-error', { field: 'name', errors }) %>
+    </div>
+    <div class="gn-field">
+      <label for="description" class="form-label">Descripción (opcional)</label>
+      <input type="text" class="form-control<%= errors.description ? ' is-invalid' : '' %>" id="description" name="description" value="<%= values.description || '' %>" maxlength="255"<%- include('../partials/field-aria', { field: 'description', errors }) %>>
+      <%- include('../partials/field-error', { field: 'description', errors }) %>
+    </div>
+    <div class="gn-form-actions">
+      <button type="submit" class="gn-btn">Guardar</button>
       <a class="btn btn-link" href="/admin/categories">Cancelar</a>
-    </form>
-  </div>
+    </div>
+  </form>
 </div>
 <%- include('../partials/footer') %>

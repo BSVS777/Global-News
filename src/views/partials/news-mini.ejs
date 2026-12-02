@@ -1,0 +1,15 @@
+<%# Secondary story next to the feature. Locals: item. %>
+<article class="gn-mini" data-news-card data-news-block="secondary" data-news-id="<%= item.id %>">
+  <div class="gn-mini-copy">
+    <div class="gn-tags">
+      <%- include('category-tag', { item }) %>
+      <% if (item.isPremium) { %><%- include('premium-tag') %><% } %>
+    </div>
+    <h2 class="gn-mini-title"><a href="<%= item.href %>"><%= item.title %></a></h2>
+    <% if (item.locked) { %>
+      <p class="gn-locked">Contenido exclusivo para suscriptores. <a href="/plans">Ver planes</a></p>
+    <% } %>
+    <p class="gn-meta"><time datetime="<%= item.createdAt.toISOString() %>"><%= item.dateLabel %></time></p>
+  </div>
+  <a class="gn-mini-visual" href="<%= item.href %>" tabindex="-1" aria-hidden="true"><%- include('news-media', { item }) %></a>
+</article>

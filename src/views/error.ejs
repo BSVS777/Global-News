@@ -1,9 +1,11 @@
 <%- include('partials/header', { title: 'Error ' + status }) %>
-<section class="gn-empty mx-auto" style="max-width: 560px;" aria-labelledby="error-title">
-  <p class="gn-empty-icon mb-2" aria-hidden="true">&#128240;</p>
-  <p class="gn-eyebrow">Error <%= status %></p>
-  <h1 class="h3" id="error-title"><%= status === 404 ? 'No encontramos esa página' : 'Algo salió mal' %></h1>
-  <p class="text-muted"><%= message %></p>
-  <p class="mb-0"><a class="btn btn-primary" href="/">Volver al inicio</a></p>
+<section class="gn-error" aria-labelledby="error-title">
+  <p class="gn-error-code" aria-hidden="true"><%= status %></p>
+  <div class="gn-error-copy">
+    <p class="gn-eyebrow">Error <%= status %></p>
+    <h1 id="error-title"><%= status === 404 ? 'No encontramos esa página' : 'Algo salió mal' %></h1>
+    <p class="gn-error-message"><%= message %></p>
+    <p class="gn-error-actions"><a class="gn-btn gn-btn--ink" href="/">Volver al inicio</a></p>
+  </div>
 </section>
 <%- include('partials/footer') %>

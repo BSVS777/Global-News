@@ -1,85 +1,88 @@
 <%- include('../partials/header', { title }) %>
-<h1 class="h3 mb-3"><%= title %></h1>
-<%- include('_nav', { section: 'news' }) %>
-<% if (error) { %>
-  <div class="alert alert-danger" role="alert"><%= error %></div>
-<% } %>
+<%- include('../partials/admin-header', { heading: title, section: 'news' }) %>
 <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
-<form method="post" action="<%= action %>" enctype="multipart/form-data" novalidate>
-  <div class="row g-4">
-    <div class="col-lg-7">
-      <div class="mb-3">
+<form class="gn-form" method="post" action="<%= action %>" enctype="multipart/form-data" novalidate>
+  <% if (error) { %>
+    <div class="gn-form-error" id="news-form-error" role="alert"><strong class="gn-alert-label">Error</strong> <span><%= error %></span></div>
+  <% } %>
+  <div class="gn-split gn-split--map">
+    <div class="gn-split-main">
+      <div class="gn-field">
         <label for="title" class="form-label">Título</label>
-        <input type="text" class="form-control<%= errors.title ? ' is-invalid' : '' %>" id="title" name="title" value="<%= values.title || '' %>" maxlength="160" required>
-        <% if (errors.title) { %><div class="invalid-feedback"><%= errors.title %></div><% } %>
+        <input type="text" class="form-control<%= errors.title ? ' is-invalid' : '' %>" id="title" name="title" value="<%= values.title || '' %>" maxlength="160"<%- include('../partials/field-aria', { field: 'title', errors }) %> required>
+        <%- include('../partials/field-error', { field: 'title', errors }) %>
       </div>
-      <div class="mb-3">
+      <div class="gn-field">
         <label for="content" class="form-label">Contenido</label>
-        <textarea class="form-control<%= errors.content ? ' is-invalid' : '' %>" id="content" name="content" rows="10" required><%= values.content || '' %></textarea>
-        <% if (errors.content) { %><div class="invalid-feedback"><%= errors.content %></div><% } %>
+        <textarea class="form-control<%= errors.content ? ' is-invalid' : '' %>" id="content" name="content" rows="10"<%- include('../partials/field-aria', { field: 'content', errors }) %> required><%= values.content || '' %></textarea>
+        <%- include('../partials/field-error', { field: 'content', errors }) %>
       </div>
-      <div class="row g-3">
-        <div class="col-md-6">
+      <div class="gn-field-row">
+        <div class="gn-field">
           <label for="category_id" class="form-label">Categoría</label>
-          <select class="form-select<%= errors.category_id ? ' is-invalid' : '' %>" id="category_id" name="category_id" required>
+          <select class="form-select<%= errors.category_id ? ' is-invalid' : '' %>" id="category_id" name="category_id"<%- include('../partials/field-aria', { field: 'category_id', errors }) %> required>
             <option value="">Selecciona una categoría</option>
             <% categories.forEach(function (c) { %>
               <option value="<%= c.id %>"<%- String(c.id) === values.category_id ? ' selected' : '' %>><%= c.name %></option>
             <% }) %>
           </select>
-          <% if (errors.category_id) { %><div class="invalid-feedback"><%= errors.category_id %></div><% } %>
+          <%- include('../partials/field-error', { field: 'category_id', errors }) %>
         </div>
-        <div class="col-md-6">
+        <div class="gn-field">
           <label for="keywords" class="form-label">Palabras clave</label>
-          <input type="text" class="form-control<%= errors.keywords ? ' is-invalid' : '' %>" id="keywords" name="keywords" value="<%= values.keywords || '' %>" placeholder="economía, clima, elecciones">
-          <div class="form-text">Separadas por comas (máximo 10, hasta 30 caracteres cada una).</div>
-          <% if (errors.keywords) { %><div class="invalid-feedback d-block"><%= errors.keywords %></div><% } %>
+          <input type="text" class="form-control<%= errors.keywords ? ' is-invalid' : '' %>" id="keywords" name="keywords" value="<%= values.keywords || '' %>" placeholder="economía, clima, elecciones"<%- include('../partials/field-aria', { field: 'keywords', errors, hint: true }) %>>
+          <div class="form-text" id="keywords-hint">Separadas por comas (máximo 10, hasta 30 caracteres cada una).</div>
+          <%- include('../partials/field-error', { field: 'keywords', errors }) %>
         </div>
       </div>
-      <div class="form-check form-switch my-3">
-        <input class="form-check-input" type="checkbox" role="switch" id="is_premium" name="is_premium"<%- values.is_premium === 'on' ? ' checked' : '' %>>
-        <label class="form-check-label" for="is_premium">Noticia premium (solo planes Estándar y Premium)</label>
+      <div class="gn-field">
+        <div class="form-check gn-choice">
+          <input class="form-check-input" type="checkbox" id="is_premium" name="is_premium"<%- values.is_premium === 'on' ? ' checked' : '' %>>
+          <label class="form-check-label" for="is_premium">Noticia premium (solo planes Estándar y Premium)</label>
+        </div>
       </div>
-      <div class="mb-3">
+      <div class="gn-field gn-upload">
         <label for="cover" class="form-label">Imagen de portada</label>
         <% if (news && news.imageUrl) { %>
-          <div class="mb-2"><img src="<%= news.imageUrl %>" alt="Portada actual" class="img-thumbnail" style="max-height: 120px;"></div>
+          <div class="gn-upload-current"><img class="gn-upload-thumb" src="<%= news.imageUrl %>" alt="Portada actual"><span>Portada actual</span></div>
         <% } %>
-        <input type="file" class="form-control" id="cover" name="cover" accept="image/jpeg,image/png,image/webp">
-        <div class="form-text">JPG, PNG o WEBP, hasta 2 MB.<% if (news && news.imageUrl) { %> Si subes otra, reemplaza a la actual.<% } %></div>
+        <input type="file" class="form-control" id="cover" name="cover" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-hint">
+        <div class="form-text" id="cover-hint">JPG, PNG o WEBP, hasta 2 MB.<% if (news && news.imageUrl) { %> Si subes otra, reemplaza a la actual.<% } %></div>
       </div>
     </div>
 
-    <div class="col-lg-5">
-      <fieldset>
-        <legend class="h6">Ubicación (opcional)</legend>
-        <p class="form-text mt-0">Haz clic en el mapa para fijar el punto o escribe las coordenadas.</p>
-        <div id="news-map" class="rounded border mb-2" style="height: 280px;" data-editable="true" data-lat="<%= values.latitude || '' %>" data-lng="<%= values.longitude || '' %>"></div>
-        <p id="news-map-fallback" class="text-muted small" hidden>No se pudo cargar el mapa. Escribe las coordenadas manualmente.</p>
-        <div class="row g-2">
-          <div class="col-6">
+    <div class="gn-split-aside">
+      <fieldset class="gn-location">
+        <legend class="gn-legend">Ubicación (opcional)</legend>
+        <div class="gn-location-body">
+        <p class="form-text mt-0" id="location-hint">Haz clic en el mapa para fijar el punto o escribe las coordenadas.</p>
+        <div id="news-map" class="gn-map" data-editable="true" data-lat="<%= values.latitude || '' %>" data-lng="<%= values.longitude || '' %>"></div>
+        <p id="news-map-fallback" class="gn-map-fallback" hidden>No se pudo cargar el mapa. Escribe las coordenadas manualmente.</p>
+        <div class="gn-field-row">
+          <div class="gn-field">
             <label for="latitude" class="form-label">Latitud</label>
-            <input type="text" inputmode="decimal" class="form-control<%= errors.latitude ? ' is-invalid' : '' %>" id="latitude" name="latitude" value="<%= values.latitude || '' %>" placeholder="-90 a 90">
-            <% if (errors.latitude) { %><div class="invalid-feedback"><%= errors.latitude %></div><% } %>
+            <input type="text" inputmode="decimal" class="form-control<%= errors.latitude ? ' is-invalid' : '' %>" id="latitude" name="latitude" value="<%= values.latitude || '' %>" placeholder="-90 a 90"<%- include('../partials/field-aria', { field: 'latitude', errors }) %>>
+            <%- include('../partials/field-error', { field: 'latitude', errors }) %>
           </div>
-          <div class="col-6">
+          <div class="gn-field">
             <label for="longitude" class="form-label">Longitud</label>
-            <input type="text" inputmode="decimal" class="form-control<%= errors.longitude ? ' is-invalid' : '' %>" id="longitude" name="longitude" value="<%= values.longitude || '' %>" placeholder="-180 a 180">
-            <% if (errors.longitude) { %><div class="invalid-feedback"><%= errors.longitude %></div><% } %>
+            <input type="text" inputmode="decimal" class="form-control<%= errors.longitude ? ' is-invalid' : '' %>" id="longitude" name="longitude" value="<%= values.longitude || '' %>" placeholder="-180 a 180"<%- include('../partials/field-aria', { field: 'longitude', errors }) %>>
+            <%- include('../partials/field-error', { field: 'longitude', errors }) %>
           </div>
         </div>
-        <div class="mt-2">
+        <div class="gn-field">
           <label for="location_name" class="form-label">Nombre del lugar</label>
-          <input type="text" class="form-control<%= errors.location_name ? ' is-invalid' : '' %>" id="location_name" name="location_name" value="<%= values.location_name || '' %>" maxlength="150" placeholder="Ciudad, país">
-          <% if (errors.location_name) { %><div class="invalid-feedback"><%= errors.location_name %></div><% } %>
+          <input type="text" class="form-control<%= errors.location_name ? ' is-invalid' : '' %>" id="location_name" name="location_name" value="<%= values.location_name || '' %>" maxlength="150" placeholder="Ciudad, país"<%- include('../partials/field-aria', { field: 'location_name', errors }) %>>
+          <%- include('../partials/field-error', { field: 'location_name', errors }) %>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="clear-location">Quitar ubicación</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-location">Quitar ubicación</button>
+        </div>
       </fieldset>
     </div>
   </div>
 
-  <div class="mt-4">
-    <button type="submit" class="btn btn-primary">Guardar</button>
+  <div class="gn-form-actions">
+    <button type="submit" class="gn-btn">Guardar</button>
     <a class="btn btn-link" href="/admin/news">Cancelar</a>
   </div>
 </form>

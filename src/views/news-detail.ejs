@@ -1,5 +1,5 @@
 <%- include('partials/header', { title }) %>
-<article class="mx-auto gn-article" style="max-width: 820px;">
+<article class="gn-article" aria-labelledby="article-title">
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="/">Inicio</a></li>
@@ -7,31 +7,38 @@
     </ol>
   </nav>
 
-  <div class="mb-2 d-flex flex-wrap gap-1">
-    <a class="badge badge-category text-decoration-none" href="/?category=<%= news.categoryId %>"><%= news.categoryName %></a>
-    <% if (news.isPremium) { %><span class="badge badge-premium"><span aria-hidden="true">&#128274;</span> Premium</span><% } %>
-  </div>
-  <h1><%= news.title %></h1>
-  <p class="text-muted">Por <%= news.authorName %> &middot; <time datetime="<%= news.createdAt.toISOString() %>"><%= dateLabel %></time></p>
+  <header class="gn-article-head">
+    <div class="gn-tags">
+      <%- include('partials/category-tag', { item: news }) %>
+      <% if (news.isPremium) { %><%- include('partials/premium-tag') %><% } %>
+    </div>
+    <h1 id="article-title" class="gn-article-title"><%= news.title %></h1>
+    <p class="gn-article-meta">Por <strong><%= news.authorName %></strong> <span aria-hidden="true">&middot;</span> <time datetime="<%= news.createdAt.toISOString() %>"><%= dateLabel %></time></p>
+  </header>
 
-  <img src="<%= cover %>" class="img-fluid rounded mb-4 w-100" alt="" style="max-height: 420px; object-fit: cover;">
+  <figure class="gn-article-media"><%- include('partials/news-media', { item: news, lazy: false }) %></figure>
 
-  <div class="mb-4 gn-article-body" style="white-space: pre-line;"><%= news.content %></div>
+  <div class="gn-article-body"><%= news.content %></div>
 
   <% if (news.keywords.length) { %>
-    <p class="mb-4">
-      <span class="text-muted small me-1">Palabras clave:</span>
-      <% news.keywords.forEach(function (keyword) { %>
-        <a class="badge rounded-pill text-bg-light border text-decoration-none" href="/?q=<%= encodeURIComponent(keyword) %>"><%= keyword %></a>
-      <% }) %>
-    </p>
+    <section class="gn-article-keywords" aria-label="Palabras clave">
+      <h2 class="gn-eyebrow">Palabras clave</h2>
+      <ul class="gn-keywords">
+        <% news.keywords.forEach(function (keyword) { %>
+          <li><a class="gn-keyword" href="/?q=<%= encodeURIComponent(keyword) %>"><%= keyword %></a></li>
+        <% }) %>
+      </ul>
+    </section>
   <% } %>
 
   <% if (hasLocation) { %>
-    <section aria-label="Ubicación" class="card p-3">
-      <h2 class="h5">Ubicación<% if (news.locationName) { %>: <%= news.locationName %><% } %></h2>
-      <div id="news-map" class="rounded border mb-2" style="height: 320px;" data-lat="<%= news.latitude %>" data-lng="<%= news.longitude %>"></div>
-      <p id="news-map-fallback" class="text-muted" hidden>
+    <section class="gn-panel gn-map-panel" aria-labelledby="map-title">
+      <div class="gn-panel-title">
+        <h2 id="map-title">Ubicación</h2>
+        <% if (news.locationName) { %><span><%= news.locationName %></span><% } %>
+      </div>
+      <div id="news-map" class="gn-map" data-lat="<%= news.latitude %>" data-lng="<%= news.longitude %>"></div>
+      <p id="news-map-fallback" class="gn-map-fallback" hidden>
         No se pudo cargar el mapa.
         <% if (news.locationName) { %>Lugar: <%= news.locationName %>. <% } %>
         Coordenadas: <%= news.latitude %>, <%= news.longitude %>.
@@ -39,8 +46,9 @@
     </section>
     <%- include('partials/leaflet') %>
   <% } else if (news.locationName) { %>
-    <p class="text-muted">Lugar: <%= news.locationName %></p>
+    <p class="gn-article-place">Lugar: <%= news.locationName %></p>
   <% } %>
-  <p class="mt-4"><a class="btn btn-outline-secondary btn-sm" href="/">&larr; Volver a las noticias</a></p>
+
+  <p class="gn-article-foot"><a class="gn-btn gn-btn--outline gn-article-back" href="/"><span aria-hidden="true">&larr;</span> Volver a las noticias</a></p>
 </article>
 <%- include('partials/footer') %>
