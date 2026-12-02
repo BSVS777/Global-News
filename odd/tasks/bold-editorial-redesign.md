@@ -61,3 +61,15 @@ Environment: `gentle-ai` CLI not installed (no RDD/assessment, no CodeGraph inde
 
 ## Next step
 Feature complete on branch `feature/bold-editorial` (no push, no PR). Pending user decisions: chain strategy (stacked-to-main | feature-branch-chain), push, pull request.
+
+## Delivery (chain strategy: feature-branch-chain, chosen by the user)
+Remote base: `feature/globalnews` (the remote has no `main`). Tracker PR (draft, no-merge): `chain/bold-editorial` -> `feature/globalnews`. Child PRs, each targeting its parent branch:
+| # | Branch | Holds commits | Authored lines (add+del) |
+|---|--------|---------------|--------------------------|
+| T | `chain/bold-editorial` | ca63efd | 33 |
+| 1 | `chain/bold-editorial-01-foundation` | 4e48de6, 8c94eb9 | 1906 |
+| 2 | `chain/bold-editorial-02-home` | 5330446, 3cc8ab4 | 976 |
+| 3 | `chain/bold-editorial-03-content-views` | 4cf0f3c, 19f8c00 | 856 |
+| 4 | `chain/bold-editorial-04-advertiser-admin` | 706caa0, 5a0d652, 01206a2, c87826a, 3367ba9 | 1910 |
+| 5 | `chain/bold-editorial-05-visual-fixes` | 4c5ae2f, 44afbff, this delivery note | ~95 |
+Slices 1-4 exceed the 400-line budget: one honest slicing pass by phase; each slice is cohesive (single shared stylesheet, tests and docs kept with the behaviour) and cannot shrink without deleting tests or splitting `theme.css` sections that depend on each other. `size:exception` recommended for 1-4. `feature/bold-editorial` is kept untouched as the full-result backup.
