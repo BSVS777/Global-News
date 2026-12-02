@@ -51,11 +51,7 @@
 <div class="gn-below">
   <div class="gn-feed">
     <% if (items.length === 0) { %>
-      <div class="gn-empty" role="status">
-        <h2 class="h5">Sin resultados</h2>
-        <p class="text-muted mb-3">No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.</p>
-        <a href="<%= clearHref %>" class="gn-btn gn-btn--ink">Ver todas</a>
-      </div>
+      <%- include('partials/empty-state', { heading: 'Sin resultados', message: 'No se encontraron noticias con esos criterios. Prueba con otra palabra o quita los filtros.', cta: { href: clearHref, label: 'Ver todas' } }) %>
     <% } else if (gridItems.length) { %>
       <div class="gn-news-grid">
         <% gridItems.forEach(function (item) { %><%- include('partials/news-card', { item }) %><% }) %>

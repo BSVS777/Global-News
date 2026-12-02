@@ -1,0 +1,9 @@
+<%#
+  Header of every admin page: compact page header, optional primary action and the section navigation.
+  Locals: heading, section ('dashboard' | 'news' | 'categories' | 'ads'), lead (optional), primaryAction (optional { href, label }; not named `action` because form views already have that local).
+%>
+<div class="gn-admin-head">
+  <%- include('page-header', { eyebrow: 'Administración', heading: heading, headingId: 'admin-title', lead: locals.lead, compact: true }) %>
+  <% if (locals.primaryAction) { %><a class="gn-btn gn-admin-action" href="<%= primaryAction.href %>"><%= primaryAction.label %> <span aria-hidden="true">&#8599;</span></a><% } %>
+</div>
+<%- include('../admin/_nav', { section: section }) %>

@@ -1,35 +1,17 @@
 <%- include('../partials/header', { title }) %>
-<h1 class="h3 mb-3">Panel de administración</h1>
-<%- include('_nav', { section: 'dashboard' }) %>
-<div class="row g-3">
-  <div class="col-md-4">
-    <div class="card h-100"><div class="card-body">
-      <p class="text-muted mb-1">Noticias</p>
-      <p class="gn-stat mb-3" data-count-news><%= counts.news %></p>
-      <a class="btn btn-primary btn-sm" href="/admin/news">Gestionar noticias</a>
-      <a class="btn btn-outline-primary btn-sm" href="/admin/news/new">Nueva noticia</a>
-    </div></div>
-  </div>
-  <div class="col-md-4">
-    <div class="card h-100"><div class="card-body">
-      <p class="text-muted mb-1">Categorías</p>
-      <p class="gn-stat mb-3" data-count-categories><%= counts.categories %></p>
-      <a class="btn btn-primary btn-sm" href="/admin/categories">Gestionar categorías</a>
-      <a class="btn btn-outline-primary btn-sm" href="/admin/categories/new">Nueva categoría</a>
-    </div></div>
-  </div>
-  <div class="col-md-4">
-    <div class="card h-100"><div class="card-body">
-      <p class="text-muted mb-1">Usuarios registrados</p>
-      <p class="gn-stat mb-0" data-count-users><%= counts.users %></p>
-    </div></div>
-  </div>
-  <div class="col-md-4">
-    <div class="card h-100"><div class="card-body">
-      <p class="text-muted mb-1">Anuncios pendientes de revisión</p>
-      <p class="gn-stat mb-3" data-count-ads><%= counts.pendingAds %></p>
-      <a class="btn btn-primary btn-sm" href="/admin/ads?status=pending">Revisar anuncios</a>
-    </div></div>
-  </div>
+<%- include('../partials/admin-header', { heading: 'Panel de administración', section: 'dashboard' }) %>
+<div class="gn-stats">
+  <%- include('../partials/admin-stat', { label: 'Noticias', value: counts.news, countAttr: 'data-count-news', actions: [
+    { href: '/admin/news', label: 'Gestionar noticias', primary: true },
+    { href: '/admin/news/new', label: 'Nueva noticia' }
+  ] }) %>
+  <%- include('../partials/admin-stat', { label: 'Categorías', value: counts.categories, countAttr: 'data-count-categories', actions: [
+    { href: '/admin/categories', label: 'Gestionar categorías', primary: true },
+    { href: '/admin/categories/new', label: 'Nueva categoría' }
+  ] }) %>
+  <%- include('../partials/admin-stat', { label: 'Usuarios registrados', value: counts.users, countAttr: 'data-count-users' }) %>
+  <%- include('../partials/admin-stat', { label: 'Anuncios pendientes', value: counts.pendingAds, countAttr: 'data-count-ads', actions: [
+    { href: '/admin/ads?status=pending', label: 'Revisar anuncios', primary: true }
+  ] }) %>
 </div>
 <%- include('../partials/footer') %>

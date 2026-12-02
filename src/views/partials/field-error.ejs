@@ -1,0 +1,2 @@
+<%# Error message placed right after its control. Locals: field (a literal from the view), errors. %>
+<% if (errors && errors[field]) { %><div class="invalid-feedback d-block" id="<%= field %>-error"><span class="visually-hidden">Error: </span><%= errors[field] %></div><% } %>

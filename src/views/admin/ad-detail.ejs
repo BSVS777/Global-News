@@ -1,53 +1,62 @@
 <%- include('../partials/header', { title }) %>
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-  <h1 class="h3 mb-0"><%= ad.title %></h1>
-  <div><%- include('../partials/ad-badges', { ad }) %></div>
-</div>
-<%- include('_nav', { section: 'ads' }) %>
+<%- include('../partials/admin-header', { heading: ad.title, section: 'ads' }) %>
 <% if (error) { %>
-  <div class="alert alert-danger" role="alert"><%= error %></div>
+  <div class="gn-form-error" id="ad-review-error" role="alert"><strong class="gn-alert-label">Error</strong> <span><%= error %></span></div>
 <% } %>
-<div class="row g-4">
-  <div class="col-lg-8">
-    <% if (ad.imageUrl) { %><img src="<%= ad.imageUrl %>" alt="" class="img-fluid rounded mb-3" style="max-height: 320px;"><% } %>
-    <p class="text-muted mb-1"><%= ad.typeLabel %></p>
-    <p style="white-space: pre-line;"><%= ad.body %></p>
-    <% if (ad.productPriceLabel) { %><p><strong>Precio:</strong> <%= ad.productPriceLabel %></p><% } %>
-    <% if (ad.contactEmail) { %><p class="mb-1"><strong>Correo:</strong> <%= ad.contactEmail %></p><% } %>
-    <% if (ad.contactPhone) { %><p class="mb-1"><strong>Teléfono:</strong> <%= ad.contactPhone %></p><% } %>
-    <% if (ad.isHttpLink) { %><p><strong>Sitio web:</strong> <a href="<%= ad.linkUrl %>" rel="noopener noreferrer nofollow" target="_blank"><%= ad.linkUrl %></a></p><% } %>
-  </div>
-  <div class="col-lg-4">
-    <div class="card mb-3"><div class="card-body">
-      <h2 class="h6">Detalles</h2>
-      <p class="mb-1"><strong>Anunciante:</strong> <%= ad.advertiserName %></p>
-      <p class="mb-1"><strong>Paquete:</strong> <%= ad.packageName %> - <%= ad.priceLabel %> (<%= ad.packageDurationDays %> días)</p>
-      <p class="mb-1"><strong>Enviado:</strong> <%= ad.dateLabel %></p>
-      <% if (ad.paymentStatus === 'paid') { %>
-        <p class="mb-1"><strong>Pago simulado:</strong> USD <%= ad.amountUsd === null ? '' : ad.amountUsd.toFixed(2) %>, tarjeta terminada en <%= ad.cardLast4 %></p>
-      <% } %>
-      <% if (ad.endsLabel) { %><p class="mb-1"><strong>Visible hasta:</strong> <%= ad.endsLabel %></p><% } %>
-      <% if (ad.reviewNote) { %><p class="mb-0"><strong>Nota de revisión:</strong> <%= ad.reviewNote %></p><% } %>
-    </div></div>
+<div class="gn-split gn-split--detail">
+  <aside class="gn-split-aside">
+    <section class="gn-panel gn-status-panel" aria-labelledby="ad-details-title">
+      <h2 class="gn-panel-title" id="ad-details-title">Detalles</h2>
+      <div class="gn-panel-body">
+        <div class="gn-status-group"><%- include('../partials/ad-badges', { ad }) %></div>
+        <dl class="gn-dl">
+          <div><dt>Anunciante</dt><dd><%= ad.advertiserName %></dd></div>
+          <div><dt>Paquete</dt><dd><%= ad.packageName %> - <%= ad.priceLabel %> (<%= ad.packageDurationDays %> días)</dd></div>
+          <div><dt>Enviado</dt><dd><%= ad.dateLabel %></dd></div>
+          <% if (ad.paymentStatus === 'paid') { %>
+            <div><dt>Pago simulado</dt><dd>USD <%= ad.amountUsd === null ? '' : ad.amountUsd.toFixed(2) %>, tarjeta terminada en <%= ad.cardLast4 %></dd></div>
+          <% } %>
+          <% if (ad.endsLabel) { %><div><dt>Visible hasta</dt><dd><%= ad.endsLabel %></dd></div><% } %>
+          <% if (ad.reviewNote) { %><div><dt>Nota de revisión</dt><dd><%= ad.reviewNote %></dd></div><% } %>
+        </dl>
+      </div>
+    </section>
 
     <% if (ad.status === 'pending') { %>
-      <div class="card"><div class="card-body">
-        <h2 class="h6">Revisión</h2>
-        <% if (ad.paymentStatus === 'paid') { %>
-          <form method="post" action="/admin/ads/<%= ad.id %>/approve" class="mb-3">
-            <button type="submit" class="btn btn-success w-100">Aprobar y publicar</button>
+      <section class="gn-panel" aria-labelledby="ad-review-title">
+        <h2 class="gn-panel-title" id="ad-review-title">Revisión</h2>
+        <div class="gn-panel-body">
+          <% if (ad.paymentStatus === 'paid') { %>
+            <form method="post" action="/admin/ads/<%= ad.id %>/approve" class="gn-review-approve">
+              <button type="submit" class="btn btn-success w-100">Aprobar y publicar</button>
+            </form>
+          <% } else { %>
+            <p class="gn-status-note gn-status-note--pending">Pago pendiente: no se puede aprobar hasta que el anunciante pague.</p>
+          <% } %>
+          <form method="post" action="/admin/ads/<%= ad.id %>/reject" class="gn-review-reject">
+            <div class="gn-field">
+              <label for="review_note" class="form-label">Motivo del rechazo</label>
+              <textarea class="form-control" id="review_note" name="review_note" rows="3" maxlength="1000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-outline-danger w-100">Rechazar</button>
           </form>
-        <% } else { %>
-          <p class="text-muted small">Pago pendiente: no se puede aprobar hasta que el anunciante pague.</p>
-        <% } %>
-        <form method="post" action="/admin/ads/<%= ad.id %>/reject">
-          <label for="review_note" class="form-label">Motivo del rechazo</label>
-          <textarea class="form-control mb-2" id="review_note" name="review_note" rows="3" maxlength="1000" required></textarea>
-          <button type="submit" class="btn btn-outline-danger w-100">Rechazar</button>
-        </form>
-      </div></div>
+        </div>
+      </section>
     <% } %>
-    <a class="btn btn-link mt-2" href="/admin/ads">Volver a anuncios</a>
-  </div>
+    <a class="btn btn-link" href="/admin/ads">Volver a anuncios</a>
+  </aside>
+  <article class="gn-split-main gn-adv-content">
+    <% if (ad.imageUrl) { %><img class="gn-adv-image" src="<%= ad.imageUrl %>" alt=""><% } %>
+    <p class="gn-eyebrow"><%= ad.typeLabel %></p>
+    <p class="gn-adv-body"><%= ad.body %></p>
+    <% if (ad.productPriceLabel || ad.contactEmail || ad.contactPhone || ad.isHttpLink) { %>
+    <dl class="gn-dl">
+      <% if (ad.productPriceLabel) { %><div><dt>Precio</dt><dd><%= ad.productPriceLabel %></dd></div><% } %>
+      <% if (ad.contactEmail) { %><div><dt>Correo</dt><dd><%= ad.contactEmail %></dd></div><% } %>
+      <% if (ad.contactPhone) { %><div><dt>Teléfono</dt><dd><%= ad.contactPhone %></dd></div><% } %>
+      <% if (ad.isHttpLink) { %><div><dt>Sitio web</dt><dd><a href="<%= ad.linkUrl %>" rel="noopener noreferrer nofollow" target="_blank"><%= ad.linkUrl %></a></dd></div><% } %>
+    </dl>
+    <% } %>
+  </article>
 </div>
 <%- include('../partials/footer') %>
