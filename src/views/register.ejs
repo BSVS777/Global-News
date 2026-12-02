@@ -1,56 +1,61 @@
 <%- include('partials/header', { title }) %>
-<div class="row justify-content-center">
-  <div class="col-md-9 col-lg-7 col-xl-6">
-    <div class="card shadow-sm gn-auth-card">
-      <div class="card-body p-4">
-        <h1 class="h3 mb-1">Crear cuenta</h1>
-        <p class="text-muted small mb-3">Elige tu tipo de cuenta y el plan que mejor se adapte a ti.</p>
-        <% if (error) { %>
-          <div class="alert alert-danger" role="alert"><%= error %></div>
-        <% } %>
-        <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
-        <form method="post" action="/register" novalidate>
-          <div class="mb-3">
-            <label for="name" class="form-label">Nombre</label>
-            <input type="text" class="form-control<%= errors.name ? ' is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" required>
-            <% if (errors.name) { %><div class="invalid-feedback"><%= errors.name %></div><% } %>
-          </div>
-          <div class="mb-3">
-            <label for="email" class="form-label">Correo electrónico</label>
-            <input type="email" class="form-control<%= errors.email ? ' is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>" required>
-            <% if (errors.email) { %><div class="invalid-feedback"><%= errors.email %></div><% } %>
-          </div>
-          <div class="mb-3">
-            <label for="password" class="form-label">Contraseña</label>
-            <input type="password" class="form-control<%= errors.password ? ' is-invalid' : '' %>" id="password" name="password" autocomplete="new-password" required>
-            <div class="form-text">Mínimo 8 caracteres, con al menos una letra y un número.</div>
-            <% if (errors.password) { %><div class="invalid-feedback d-block"><%= errors.password %></div><% } %>
-          </div>
-          <fieldset class="mb-3">
-            <legend class="form-label fs-6">Tipo de cuenta</legend>
-            <% roles.forEach(function (r, i) { %>
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="role" id="role-<%= r.value %>" value="<%= r.value %>" <%= (values.role || 'client') === r.value ? 'checked' : '' %>>
-                <label class="form-check-label" for="role-<%= r.value %>"><%= r.label %></label>
-              </div>
-            <% }) %>
-            <% if (errors.role) { %><div class="text-danger small"><%= errors.role %></div><% } %>
-          </fieldset>
-          <fieldset class="mb-4">
-            <legend class="form-label fs-6">Plan</legend>
-            <% plans.forEach(function (p) { %>
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="plan_id" id="plan-<%= p.id %>" value="<%= p.id %>" <%= (values.plan_id ? String(p.id) === values.plan_id : p.name === 'free') ? 'checked' : '' %>>
-                <label class="form-check-label" for="plan-<%= p.id %>"><strong><%= p.label %></strong> - <%= p.priceLabel %>. <%= p.summary %></label>
-              </div>
-            <% }) %>
-            <% if (errors.plan_id) { %><div class="text-danger small"><%= errors.plan_id %></div><% } %>
-          </fieldset>
-          <button type="submit" class="btn btn-primary">Registrarme</button>
-          <a class="btn btn-link" href="/login">Ya tengo cuenta</a>
-        </form>
+<div class="gn-auth">
+  <section class="gn-auth-main" aria-labelledby="register-title">
+    <%- include('partials/page-header', {
+      eyebrow: 'Tu cuenta',
+      heading: 'Crear cuenta',
+      headingId: 'register-title',
+      lead: 'Elige tu tipo de cuenta y el plan que mejor se adapte a ti.'
+    }) %>
+    <%# CSRF: no tokens; the SameSite=Lax session cookie is the accepted mitigation for this project. %>
+    <form class="gn-form" method="post" action="/register" novalidate>
+      <% if (error) { %>
+        <div class="gn-form-error" id="register-error" role="alert"><strong class="gn-alert-label">Error</strong> <span><%= error %></span></div>
+      <% } %>
+      <div class="gn-field">
+        <label for="name" class="form-label">Nombre</label>
+        <input type="text" class="form-control<%= errors.name ? ' is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>"<%- errors.name ? ' aria-invalid="true" aria-describedby="name-error"' : '' %> required>
+        <% if (errors.name) { %><div class="invalid-feedback d-block" id="name-error"><span class="visually-hidden">Error: </span><%= errors.name %></div><% } %>
       </div>
-    </div>
-  </div>
+      <div class="gn-field">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control<%= errors.email ? ' is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>"<%- errors.email ? ' aria-invalid="true" aria-describedby="email-error"' : '' %> required>
+        <% if (errors.email) { %><div class="invalid-feedback d-block" id="email-error"><span class="visually-hidden">Error: </span><%= errors.email %></div><% } %>
+      </div>
+      <div class="gn-field">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control<%= errors.password ? ' is-invalid' : '' %>" id="password" name="password"<%- errors.password ? ' aria-invalid="true" aria-describedby="password-hint password-error"' : ' aria-describedby="password-hint"' %> autocomplete="new-password" required>
+        <div class="form-text" id="password-hint">Mínimo 8 caracteres, con al menos una letra y un número.</div>
+        <% if (errors.password) { %><div class="invalid-feedback d-block" id="password-error"><span class="visually-hidden">Error: </span><%= errors.password %></div><% } %>
+      </div>
+      <fieldset class="gn-field gn-choices"<%- errors.role ? ' aria-describedby="role-error"' : '' %>>
+        <legend class="gn-legend">Tipo de cuenta</legend>
+        <% roles.forEach(function (r, i) { %>
+          <div class="form-check gn-choice">
+            <input class="form-check-input" type="radio" name="role" id="role-<%= r.value %>" value="<%= r.value %>" <%= (values.role || 'client') === r.value ? 'checked' : '' %>>
+            <label class="form-check-label" for="role-<%= r.value %>"><%= r.label %></label>
+          </div>
+        <% }) %>
+        <% if (errors.role) { %><div class="invalid-feedback d-block" id="role-error"><span class="visually-hidden">Error: </span><%= errors.role %></div><% } %>
+      </fieldset>
+      <fieldset class="gn-field gn-choices"<%- errors.plan_id ? ' aria-describedby="plan-error"' : '' %>>
+        <legend class="gn-legend">Plan</legend>
+        <% plans.forEach(function (p) { %>
+          <div class="form-check gn-choice">
+            <input class="form-check-input" type="radio" name="plan_id" id="plan-<%= p.id %>" value="<%= p.id %>" <%= (values.plan_id ? String(p.id) === values.plan_id : p.name === 'free') ? 'checked' : '' %>>
+            <label class="form-check-label" for="plan-<%= p.id %>"><strong><%= p.label %></strong> - <%= p.priceLabel %>. <%= p.summary %></label>
+          </div>
+        <% }) %>
+        <% if (errors.plan_id) { %><div class="invalid-feedback d-block" id="plan-error"><span class="visually-hidden">Error: </span><%= errors.plan_id %></div><% } %>
+      </fieldset>
+      <button type="submit" class="gn-btn gn-form-submit">Registrarme <span aria-hidden="true">&#8599;</span></button>
+    </form>
+  </section>
+  <aside class="gn-auth-aside" aria-labelledby="register-aside-title">
+    <span class="gn-tag">Acceso</span>
+    <h2 id="register-aside-title">¿Ya tienes cuenta?</h2>
+    <p>Ingresa para leer contenido premium o gestionar tus anuncios.</p>
+    <a class="gn-btn" href="/login">Ya tengo cuenta <span aria-hidden="true">&#8599;</span></a>
+  </aside>
 </div>
 <%- include('partials/footer') %>
